@@ -1,8 +1,25 @@
 #!/usr/bin/env python3
-"""Daily board state monitor. All windows count observed trading sessions.
+"""Daily board state monitor (V3, 2026-11-04 revision). All windows count observed trading sessions.
 
-Historical replay uses frozen rotat rows; run additionally uses live rank <= 10.
-Survival and cooldown advance only for boards on the current list, as frozen.
+Rules (2026-11-04 定稿；防的是商业航天 2026-10-29 以 7044 分走 B 通道假确认、掉榜后仍亮灯 3 天的事故):
+- ON = top10 presence; event boards excluded. Confirmation requires ON today:
+    FAST: value >= 17000
+    A:    value >= 12000 and on-list >= 3 of last 10 sessions
+    B:    value >= 10000 and segment age >= 11 and on-list >= 4 of last 10
+          and value > previous segment peak (strict, today excluded)
+  Segment resets when an unconfirmed board is absent >5 sessions.
+- Identity is decoupled from the score: no survival window, no revocation,
+  no cooldown. A confirmed board keeps its role while it keeps breathing on
+  the list; days_in_role counts all sessions since confirmation, suspended
+  ones included.
+- Suspension/exit: a confirmed board absent from the list is suspended and
+  writes no MAINLINE row that day (页面熄灯); returning within two absent
+  sessions resumes ACTIVE without re-confirmation; on the 3rd consecutive
+  absent session the role dies: one EXIT row is written that day and the
+  state resets.
+- PREP: unconfirmed boards on-list >=2 of last 5 sessions with value >=3000.
+
+Historical replay uses frozen rotat rows; run additionally uses live rank <=10.
 Replay always starts at the first rotat session,
 so reruns and out-of-order runs do not depend on previously persisted snapshots.
 """
@@ -51,13 +68,13 @@ def replay(days):
 
     def fresh(day):
         return {"on": [], "seg": day, "peak": -1e18, "miss": 0,
-                "conf": None, "surv": None, "tv": None, "cd": 0}
+                "conf": None, "tv": None}
 
     for i, d in enumerate(cal):
         on = {n: v for n, v in days[d].items() if n not in EVENTS}
         rows = []
 
-        # 1) Append and update peak before every transition.
+        # 1) Append and update peak before every transition; miss resets while on-list.
         for n, v in on.items():
             s = st.setdefault(n, fresh(d))
             s["on"].append(d)
@@ -71,7 +88,7 @@ def replay(days):
                 st[n] = fresh(d)
                 metadata[n] = {}
 
-        # 2.5) V2 exit rule: a confirmed board absent for 3 straight sessions exits.
+        # 2.5) V3 exit rule: a confirmed board absent for 3 straight sessions dies.
         for n, s in st.items():
             if s["conf"] and n not in on:
                 s["miss"] = s.get("miss", 0) + 1
@@ -89,23 +106,9 @@ def replay(days):
                          meta['trig_value'], i - meta['role_start'] + 1,
                          s['peak'], status))
 
-        # 3) Reference order: survival, cooldown, then FAST/A/B.
+        # 3) Confirmation thresholds; identity never revoked by score.
         for n, v in on.items():
             s = st[n]
-            if s["conf"] and s["surv"] is not None:
-                s["surv"] -= 1
-                if s["surv"] <= 0:
-                    on5 = [x for x in s["on"] if didx[x] > i - 5]
-                    if len(on5) >= 3 and v >= s["tv"] * 0.6:
-                        s["surv"] = None
-                    else:
-                        mainline_row(n, 'REVOKED')
-                        s["conf"] = None
-                        s["tv"] = None
-                        s["cd"] = 10
-            if s["cd"] > 0:
-                s["cd"] -= 1
-                continue
             if s["conf"]:
                 continue
             seg_len = i - didx[s["seg"]]
@@ -115,20 +118,19 @@ def replay(days):
                 kind = "FAST"
             elif v >= 12000 and on10 >= 3:
                 kind = "A"
-            elif seg_len >= 11 and on10 >= 4:
+            elif v >= 10000 and seg_len >= 11 and on10 >= 4:
                 prevs = [days[x][n] for x in s["on"] if x != d]
                 if prevs and v > max(prevs):
                     kind = "B"
             if kind:
                 s["conf"] = kind
                 s["tv"] = v
-                s["surv"] = 5
                 metadata[n].update(kind=kind, trig_date=d,
                                    trig_value=v, role_start=i)
                 metadata[n].pop('prep_start', None)
                 sigs.append({"date": d, "board": n, "kind": kind})
 
-        # 4) PREP follows all confirmation decisions, including cooldown boards.
+        # 4) PREP follows all confirmation decisions.
         for n, v in on.items():
             s = st[n]
             on5 = [x for x in s["on"] if didx[x] > i - 5]
@@ -140,10 +142,10 @@ def replay(days):
             else:
                 metadata[n].pop('prep_start', None)
 
-        # Snapshots include confirmed boards absent today; absence does not
-        # decrement survival/cooldown. V2 待验证：峰值比例退出规则。
+        # Snapshots: ACTIVE rows only for confirmed boards on today's list
+        # (V3 悬置：掉榜日不亮灯); absence does not decrement anything else.
         for n, s in st.items():
-            if s['conf']:
+            if s['conf'] and n in on:
                 mainline_row(n, 'ACTIVE')
             if n not in on:
                 metadata[n].pop('prep_start', None)

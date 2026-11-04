@@ -1,0 +1,3984 @@
+{
+ "signals": [
+  {
+   "date": "2025-03-03",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-03",
+   "board": "北交所",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-04",
+   "board": "机器人概念",
+   "kind": "FAST"
+  },
+  {
+   "date": "2025-03-04",
+   "board": "北交所",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-04",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-04",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-05",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-05",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-05",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-05",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-06",
+   "board": "人工智能",
+   "kind": "FAST"
+  },
+  {
+   "date": "2025-03-06",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-06",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-06",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-07",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-10",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-10",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-11",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-12",
+   "board": "算力",
+   "kind": "A"
+  },
+  {
+   "date": "2025-03-12",
+   "board": "发电机",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-12",
+   "board": "北交所",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-13",
+   "board": "北交所",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-14",
+   "board": "北交所",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-14",
+   "board": "海洋经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-17",
+   "board": "多胎概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-17",
+   "board": "北交所",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-17",
+   "board": "海洋经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-17",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-18",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-18",
+   "board": "海洋经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-19",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-20",
+   "board": "海洋经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-20",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-21",
+   "board": "海洋经济",
+   "kind": "A"
+  },
+  {
+   "date": "2025-03-25",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-25",
+   "board": "北交所",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-26",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-26",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-26",
+   "board": "新型工业化",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-03-27",
+   "board": "化工",
+   "kind": "A"
+  },
+  {
+   "date": "2025-03-27",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-01",
+   "board": "医药",
+   "kind": "A"
+  },
+  {
+   "date": "2025-04-01",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-01",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-07",
+   "board": "农业",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-08",
+   "board": "农业",
+   "kind": "FAST"
+  },
+  {
+   "date": "2025-04-08",
+   "board": "北交所",
+   "kind": "B"
+  },
+  {
+   "date": "2025-04-08",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-09",
+   "board": "军工",
+   "kind": "FAST"
+  },
+  {
+   "date": "2025-04-09",
+   "board": "一带一路",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-09",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-09",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-10",
+   "board": "外贸",
+   "kind": "FAST"
+  },
+  {
+   "date": "2025-04-10",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-10",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-10",
+   "board": "多胎概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-10",
+   "board": "食品饮料",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-10",
+   "board": "中欧概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-10",
+   "board": "一带一路",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-11",
+   "board": "芯片",
+   "kind": "FAST"
+  },
+  {
+   "date": "2025-04-11",
+   "board": "石英材料",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-11",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-14",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-14",
+   "board": "消费电子",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-17",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-17",
+   "board": "平台经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-18",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-21",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-21",
+   "board": "食品饮料",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-21",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-21",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-21",
+   "board": "大飞机",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-22",
+   "board": "物流",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-22",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-22",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-23",
+   "board": "机器人概念",
+   "kind": "FAST"
+  },
+  {
+   "date": "2025-04-24",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-24",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-25",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-28",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-29",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-29",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-29",
+   "board": "新材料概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-30",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-04-30",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-06",
+   "board": "华为概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-06",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-06",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-06",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-07",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-08",
+   "board": "军工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-12",
+   "board": "军工",
+   "kind": "A"
+  },
+  {
+   "date": "2025-05-12",
+   "board": "外贸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-12",
+   "board": "消费电子",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-13",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-14",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-14",
+   "board": "外贸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-14",
+   "board": "证券",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-14",
+   "board": "航运",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-14",
+   "board": "北交所",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-15",
+   "board": "美容护理",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-15",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-16",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-16",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-19",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-19",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-19",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-19",
+   "board": "港口",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-19",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-21",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-21",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-23",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-23",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-23",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-26",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-26",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-26",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-27",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-27",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-27",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-28",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-29",
+   "board": "智能驾驶",
+   "kind": "A"
+  },
+  {
+   "date": "2025-05-29",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-29",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-29",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-29",
+   "board": "环保",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-30",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-05-30",
+   "board": "数字经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-03",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-03",
+   "board": "数字经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-03",
+   "board": "文创产品",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-03",
+   "board": "黄金",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-04",
+   "board": "文创产品",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-04",
+   "board": "黄金",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-05",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-05",
+   "board": "数字经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-09",
+   "board": "医药",
+   "kind": "B"
+  },
+  {
+   "date": "2025-06-09",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-09",
+   "board": "数字经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-10",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-11",
+   "board": "稀土永磁",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-12",
+   "board": "文创产品",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-12",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-12",
+   "board": "数字经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-12",
+   "board": "稀土永磁",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-13",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-16",
+   "board": "数字经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-16",
+   "board": "金融概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-16",
+   "board": "文创产品",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-16",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-16",
+   "board": "石油石化",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-17",
+   "board": "石油石化",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-18",
+   "board": "军工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-20",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-20",
+   "board": "光伏",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-20",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-23",
+   "board": "数字经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-23",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-23",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-23",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-23",
+   "board": "石油石化",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-23",
+   "board": "军工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-24",
+   "board": "锂电池",
+   "kind": "B"
+  },
+  {
+   "date": "2025-06-24",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-24",
+   "board": "金融概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-24",
+   "board": "保险",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-24",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-25",
+   "board": "金融概念",
+   "kind": "A"
+  },
+  {
+   "date": "2025-06-25",
+   "board": "证券",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-25",
+   "board": "军工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-25",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-25",
+   "board": "数字经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-26",
+   "board": "军工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-26",
+   "board": "数字经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-27",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-27",
+   "board": "军工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-30",
+   "board": "军工",
+   "kind": "A"
+  },
+  {
+   "date": "2025-06-30",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-30",
+   "board": "数字经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-06-30",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-01",
+   "board": "芯片",
+   "kind": "A"
+  },
+  {
+   "date": "2025-07-01",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-02",
+   "board": "海洋经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-02",
+   "board": "光伏",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-03",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-03",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-03",
+   "board": "消费电子",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-04",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-04",
+   "board": "数字经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-07",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-07",
+   "board": "金融概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-08",
+   "board": "光伏",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-08",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-08",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-09",
+   "board": "金融概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-10",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-10",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-10",
+   "board": "光伏",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-11",
+   "board": "数字经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-11",
+   "board": "金融概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-11",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-11",
+   "board": "证券",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-14",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-14",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-15",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-15",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-16",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-16",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-16",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-16",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-17",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-17",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-17",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-17",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-18",
+   "board": "稀土永磁",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-21",
+   "board": "基础建设",
+   "kind": "FAST"
+  },
+  {
+   "date": "2025-07-21",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-21",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-21",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-22",
+   "board": "西藏水电站",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-22",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-23",
+   "board": "西藏水电站",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-24",
+   "board": "西藏水电站",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-24",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-25",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-28",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-28",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-29",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-29",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-29",
+   "board": "西藏水电站",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-30",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-30",
+   "board": "生育概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-31",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-31",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-07-31",
+   "board": "生育概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-01",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-01",
+   "board": "生育概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-04",
+   "board": "军工",
+   "kind": "B"
+  },
+  {
+   "date": "2025-08-04",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-04",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-04",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-05",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-05",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-06",
+   "board": "机器人概念",
+   "kind": "A"
+  },
+  {
+   "date": "2025-08-06",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-06",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-06",
+   "board": "无人机",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-06",
+   "board": "新材料概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-07",
+   "board": "芯片",
+   "kind": "B"
+  },
+  {
+   "date": "2025-08-08",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-11",
+   "board": "新材料概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-11",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-11",
+   "board": "新疆",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-11",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-11",
+   "board": "基础建设",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-12",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-12",
+   "board": "新疆",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-13",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-13",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-14",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-15",
+   "board": "算力",
+   "kind": "A"
+  },
+  {
+   "date": "2025-08-15",
+   "board": "通信",
+   "kind": "B"
+  },
+  {
+   "date": "2025-08-15",
+   "board": "证券",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-15",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-15",
+   "board": "电源",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-15",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-18",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-18",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-19",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-20",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-20",
+   "board": "消费电子",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-21",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-22",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-25",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-26",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-26",
+   "board": "消费电子",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-27",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-08-29",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-01",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-01",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-01",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-03",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-04",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-05",
+   "board": "锂电池",
+   "kind": "FAST"
+  },
+  {
+   "date": "2025-09-05",
+   "board": "储能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-05",
+   "board": "光伏",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-08",
+   "board": "储能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-09",
+   "board": "黄金",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-10",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-11",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-11",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-12",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-12",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-15",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-15",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-16",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-16",
+   "board": "智能驾驶",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-17",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-17",
+   "board": "智能驾驶",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-18",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-22",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-22",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-22",
+   "board": "消费电子",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-23",
+   "board": "汽车零部件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-23",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-24",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-29",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-09-30",
+   "board": "有色金属",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-09",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-09",
+   "board": "有色金属",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-09",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-10",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-13",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-15",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-15",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-20",
+   "board": "煤炭",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-20",
+   "board": "天然气",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-20",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-20",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-21",
+   "board": "国有企业",
+   "kind": "FAST"
+  },
+  {
+   "date": "2025-10-21",
+   "board": "天然气",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-21",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-21",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-22",
+   "board": "基础建设",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-22",
+   "board": "石油石化",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-22",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-23",
+   "board": "煤炭",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-24",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-24",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-24",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-27",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-27",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-28",
+   "board": "福建",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-28",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-28",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-29",
+   "board": "数字经济",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-30",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-31",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-31",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-10-31",
+   "board": "福建",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-03",
+   "board": "光伏",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-03",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-03",
+   "board": "海南",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-03",
+   "board": "储能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-04",
+   "board": "福建",
+   "kind": "B"
+  },
+  {
+   "date": "2025-11-04",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-04",
+   "board": "储能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-05",
+   "board": "储能",
+   "kind": "A"
+  },
+  {
+   "date": "2025-11-05",
+   "board": "智能电网",
+   "kind": "A"
+  },
+  {
+   "date": "2025-11-05",
+   "board": "光伏",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-05",
+   "board": "海南",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-06",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-06",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-06",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-06",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-07",
+   "board": "锂电池",
+   "kind": "B"
+  },
+  {
+   "date": "2025-11-07",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-10",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-10",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-11",
+   "board": "光伏",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-11",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-11",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-11",
+   "board": "食品饮料",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-12",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-13",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-13",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-14",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-14",
+   "board": "天然气",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-17",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-18",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-18",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-19",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-19",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-19",
+   "board": "军工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-20",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-21",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-24",
+   "board": "人工智能",
+   "kind": "B"
+  },
+  {
+   "date": "2025-11-24",
+   "board": "军工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-24",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-25",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-25",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-25",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-26",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-26",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-26",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-26",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-27",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-28",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-28",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-28",
+   "board": "基础建设",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-28",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-11-28",
+   "board": "端侧AI",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-01",
+   "board": "端侧AI",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-01",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-01",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-01",
+   "board": "有色金属",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-02",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-03",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-03",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-04",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-04",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-04",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-05",
+   "board": "商业航天",
+   "kind": "B"
+  },
+  {
+   "date": "2025-12-05",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-05",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-05",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-05",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-08",
+   "board": "通信",
+   "kind": "B"
+  },
+  {
+   "date": "2025-12-08",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-08",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-08",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-09",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-09",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-10",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-10",
+   "board": "零售",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-10",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-12",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-12",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-12",
+   "board": "燃气轮机",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-12",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-12",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-15",
+   "board": "食品饮料",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-15",
+   "board": "零售",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-16",
+   "board": "零售",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-19",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-19",
+   "board": "智能驾驶",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-19",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-22",
+   "board": "海南",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-22",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-22",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-22",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-23",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-23",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-23",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-23",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-24",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-24",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-25",
+   "board": "机器人概念",
+   "kind": "B"
+  },
+  {
+   "date": "2025-12-25",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-25",
+   "board": "海峡两岸",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-26",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-26",
+   "board": "海南",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-29",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2025-12-31",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-05",
+   "board": "脑机接口",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-01-05",
+   "board": "芯片",
+   "kind": "A"
+  },
+  {
+   "date": "2026-01-05",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-05",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-06",
+   "board": "智能驾驶",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-06",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-06",
+   "board": "保险",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-06",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-07",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-08",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-08",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-09",
+   "board": "人工智能",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-01-09",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-09",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-12",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-12",
+   "board": "核电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-12",
+   "board": "军工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-13",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-14",
+   "board": "阿里巴巴概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-14",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-16",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-19",
+   "board": "智能电网",
+   "kind": "A"
+  },
+  {
+   "date": "2026-01-19",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-19",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-20",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-21",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-21",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-21",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-21",
+   "board": "有色金属",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-22",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-22",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-22",
+   "board": "燃气轮机",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-23",
+   "board": "光伏",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-01-23",
+   "board": "黄金",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-23",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-23",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-23",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-26",
+   "board": "黄金",
+   "kind": "B"
+  },
+  {
+   "date": "2026-01-26",
+   "board": "有色金属",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-27",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-27",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-28",
+   "board": "有色金属",
+   "kind": "A"
+  },
+  {
+   "date": "2026-01-28",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-28",
+   "board": "石油石化",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-29",
+   "board": "石油石化",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-29",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-01-30",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-03",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-03",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-03",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-04",
+   "board": "光伏",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-04",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-04",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-06",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-06",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-09",
+   "board": "光伏",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-09",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-09",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-09",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-09",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-09",
+   "board": "燃气轮机",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-09",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-10",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-10",
+   "board": "文化传媒",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-10",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-11",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-11",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-11",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-12",
+   "board": "算力",
+   "kind": "B"
+  },
+  {
+   "date": "2026-02-12",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-12",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-12",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-12",
+   "board": "有色金属",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-13",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-24",
+   "board": "化工",
+   "kind": "A"
+  },
+  {
+   "date": "2026-02-24",
+   "board": "通信",
+   "kind": "B"
+  },
+  {
+   "date": "2026-02-24",
+   "board": "石油石化",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-24",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-24",
+   "board": "有色金属",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-25",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-25",
+   "board": "有色金属",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-25",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-25",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-26",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-26",
+   "board": "燃气轮机",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-26",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-27",
+   "board": "有色金属",
+   "kind": "B"
+  },
+  {
+   "date": "2026-02-27",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-02-27",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-02",
+   "board": "石油石化",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-03-02",
+   "board": "黄金",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-02",
+   "board": "天然气",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-03",
+   "board": "天然气",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-03-03",
+   "board": "航运",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-04",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-05",
+   "board": "面板",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-03-05",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-06",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-06",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-09",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-09",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-09",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-10",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-11",
+   "board": "储能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-11",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-12",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-12",
+   "board": "储能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-12",
+   "board": "煤炭",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-13",
+   "board": "风电",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-16",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-18",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-18",
+   "board": "人工智能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-19",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-20",
+   "board": "储能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-24",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-24",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-24",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-24",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-24",
+   "board": "光伏",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-24",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-25",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-25",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-25",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-25",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-26",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-26",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-27",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-27",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-27",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-27",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-30",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-30",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-30",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-30",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-30",
+   "board": "农业",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-03-31",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-01",
+   "board": "医药",
+   "kind": "A"
+  },
+  {
+   "date": "2026-04-01",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-01",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-03",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-03",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-07",
+   "board": "化工",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-04-07",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-07",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-07",
+   "board": "体育产业",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-08",
+   "board": "算力",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-04-08",
+   "board": "通信",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-04-08",
+   "board": "芯片",
+   "kind": "A"
+  },
+  {
+   "date": "2026-04-08",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-08",
+   "board": "保险",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-08",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-10",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-10",
+   "board": "储能",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-13",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-14",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-14",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-15",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-16",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-16",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-16",
+   "board": "燃气轮机",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-17",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-20",
+   "board": "商业航天",
+   "kind": "A"
+  },
+  {
+   "date": "2026-04-23",
+   "board": "江苏省",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-23",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-24",
+   "board": "江苏省",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-29",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-30",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-30",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-04-30",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-06",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-06",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-06",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-06",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-07",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-08",
+   "board": "机器人概念",
+   "kind": "A"
+  },
+  {
+   "date": "2026-05-08",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-08",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-08",
+   "board": "新型工业化",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-11",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-13",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-13",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-13",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-18",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-19",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-22",
+   "board": "元器件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-22",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-25",
+   "board": "元器件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-25",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-27",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-28",
+   "board": "元器件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-28",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-28",
+   "board": "金刚石概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-29",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-05-29",
+   "board": "零售",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-01",
+   "board": "煤炭",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-01",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-01",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-02",
+   "board": "元器件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-02",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-03",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-04",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-04",
+   "board": "元器件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-05",
+   "board": "机器人概念",
+   "kind": "A"
+  },
+  {
+   "date": "2026-06-08",
+   "board": "物理AI",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-09",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-09",
+   "board": "元器件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-09",
+   "board": "物理AI",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-10",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-10",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-11",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-12",
+   "board": "有色金属",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-12",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-15",
+   "board": "元器件",
+   "kind": "A"
+  },
+  {
+   "date": "2026-06-15",
+   "board": "有色金属",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-15",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-15",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-16",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-16",
+   "board": "有色金属",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-16",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-17",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-17",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-18",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-18",
+   "board": "有色金属",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-22",
+   "board": "化工",
+   "kind": "B"
+  },
+  {
+   "date": "2026-06-22",
+   "board": "有色金属",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-22",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-23",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-23",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-24",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-24",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-25",
+   "board": "证券",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-26",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-29",
+   "board": "医药",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-06-29",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-30",
+   "board": "机器人概念",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-06-30",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-06-30",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-01",
+   "board": "保险",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-01",
+   "board": "证券",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-01",
+   "board": "农业",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-02",
+   "board": "ST摘帽",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-03",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-03",
+   "board": "黄金",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-03",
+   "board": "ST摘帽",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-09",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-09",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-10",
+   "board": "商业航天",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-07-10",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-13",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-14",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-15",
+   "board": "医药",
+   "kind": "A"
+  },
+  {
+   "date": "2026-07-20",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-20",
+   "board": "煤炭",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-20",
+   "board": "石油石化",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-20",
+   "board": "保险",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-21",
+   "board": "芯片",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-07-21",
+   "board": "通信",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-07-21",
+   "board": "算力",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-07-22",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-23",
+   "board": "智能电网",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-07-23",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-23",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-23",
+   "board": "电力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-27",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-27",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-27",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-27",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-27",
+   "board": "元器件",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-28",
+   "board": "脑机接口",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-29",
+   "board": "食品饮料",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-29",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-29",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-29",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-29",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-30",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-30",
+   "board": "银行",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-07-31",
+   "board": "AI应用",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-07-31",
+   "board": "算力",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-07-31",
+   "board": "机器人概念",
+   "kind": "A"
+  },
+  {
+   "date": "2026-07-31",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-03",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-04",
+   "board": "通信",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-08-04",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-06",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-06",
+   "board": "商业航天",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-07",
+   "board": "医药",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-08-10",
+   "board": "智能电网",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-10",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-17",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-18",
+   "board": "农业",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-19",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-25",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-26",
+   "board": "黄金",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-27",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-27",
+   "board": "农业",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-28",
+   "board": "农业",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-28",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-28",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-28",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-08-31",
+   "board": "AI应用",
+   "kind": "A"
+  },
+  {
+   "date": "2026-08-31",
+   "board": "算力",
+   "kind": "A"
+  },
+  {
+   "date": "2026-08-31",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-01",
+   "board": "农业",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-01",
+   "board": "保险",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-01",
+   "board": "金融概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-02",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-04",
+   "board": "农业",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-07",
+   "board": "农业",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-07",
+   "board": "零售",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-08",
+   "board": "农业",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-08",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-08",
+   "board": "食品饮料",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-08",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-08",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-08",
+   "board": "石油石化",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-09",
+   "board": "农业",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-14",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-14",
+   "board": "芯片",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-16",
+   "board": "芯片",
+   "kind": "A"
+  },
+  {
+   "date": "2026-09-16",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-16",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-17",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-18",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-18",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-18",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-21",
+   "board": "医药",
+   "kind": "A"
+  },
+  {
+   "date": "2026-09-21",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-21",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-21",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-21",
+   "board": "农业",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-22",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-22",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-23",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-23",
+   "board": "算力",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-23",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-24",
+   "board": "机器人概念",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-29",
+   "board": "AI应用",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-09-29",
+   "board": "地产链",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-10-08",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-10-08",
+   "board": "石油石化",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-10-09",
+   "board": "AI应用",
+   "kind": "A"
+  },
+  {
+   "date": "2026-10-09",
+   "board": "文化传媒",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-10-09",
+   "board": "锂电池",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-10-09",
+   "board": "医药",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-10-12",
+   "board": "文化传媒",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-10-15",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-10-16",
+   "board": "军工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-10-19",
+   "board": "通信",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-10-19",
+   "board": "化工",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-10-20",
+   "board": "机器人概念",
+   "kind": "FAST"
+  },
+  {
+   "date": "2026-10-20",
+   "board": "物理AI",
+   "kind": "PREP"
+  },
+  {
+   "date": "2026-10-21",
+   "board": "算力",
+   "kind": "PREP"
+  }
+ ]
+}
