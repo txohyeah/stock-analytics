@@ -93,6 +93,53 @@ class MainlineTest(unittest.TestCase):
                         and d > '2026-01-04']
         self.assertFalse(later_active)                       # 退出后不得再报 ACTIVE
 
+    def test_threshold_boundaries(self):
+        # codex 审计补充（0189e85 审计🟡）：确认三通道的边界值回归保险（PREP 信号不计入）
+        conf = lambda sigs: [s['kind'] for s in sigs if s['kind'] != 'PREP']
+        # FAST 16999/17000
+        self.assertEqual(conf(m.replay(days([{'x': 16999}]))[0]), [])
+        self.assertEqual(conf(m.replay(days([{'x': 17000}]))[0]), ['FAST'])
+        # A 11999/12000 且近10在榜 2/3 天
+        self.assertEqual(conf(m.replay(days([{'x': 11999}] * 3))[0]), [])
+        self.assertEqual(conf(m.replay(days([{'x': 12000}] * 3))[0]), ['A'])
+        self.assertEqual(conf(m.replay(days([{'x': 12000}, {}, {'x': 12000}]))[0]), [])
+        # B 9999/10000（段龄≥11、近10在榜≥4、严格新高齐备）
+        ramp = [{'x': 5000 + i * 450} for i in range(11)]
+        self.assertEqual(conf(m.replay(days(ramp + [{'x': 9999}]))[0]), [])
+        self.assertEqual(conf(m.replay(days(ramp + [{'x': 10000}]))[0]), ['B'])
+        # 段龄 10/11：总第 11 个在榜日（seg_len=10）即使 1 万+新高也不确认
+        self.assertEqual(conf(m.replay(days(ramp[:10] + [{'x': 10000}]))[0]), [])
+        self.assertEqual(conf(m.replay(days(ramp[:10] + [{'x': 10000}, {'x': 10500}]))[0]), ['B'])
+        # 严格新高：等于此前峰值不确认（此前峰值已≥1万分，排除门槛干扰）
+        strict = [{'x': 5000 + i * 500} for i in range(11)]   # 峰值 10000
+        self.assertEqual(conf(m.replay(days(strict + [{'x': 10000}]))[0]), [])
+        self.assertEqual(conf(m.replay(days(strict + [{'x': 10500}]))[0]), ['B'])
+
+    def test_suspension_chain_and_exit_row_fields(self):
+        # codex 审计补充：缺2回缺2回缺3，只在最后第 3 缺席日 EXIT 且整行字段正确
+        vals = [{'x': 18000}, {}, {}, {'x': 18000}, {}, {}, {'x': 18000}, {}, {}, {}]
+        signals, snaps = m.replay(days(vals))
+        self.assertEqual([s['kind'] for s in signals if s['board'] == 'x'], ['FAST'])  # 回归两次均不重新确认
+        exits = [r for rs in snaps.values() for r in rs if r[2] == 'EXIT']
+        self.assertEqual(len(exits), 1)
+        self.assertEqual(exits[0][0], '2026-01-10')   # 第 3 个连续缺席日
+        self.assertEqual((exits[0][3], exits[0][4], exits[0][5], exits[0][6], exits[0][7], exits[0][8]),
+                         ('FAST', '2026-01-01', 18000.0, 10, 18000.0, 'EXITED'))
+        for d in ('2026-01-02', '2026-01-03', '2026-01-05', '2026-01-06', '2026-01-08', '2026-01-09'):
+            self.assertFalse([r for r in snaps[d] if r[1] == 'x'])   # 悬置日不亮灯
+
+    def test_prep_resets_after_absence(self):
+        signals, snaps = m.replay(days([{'x': 5000}, {'x': 5000}, {}, {'x': 5000}]))
+        preps = [r for rs in snaps.values() for r in rs if r[2] == 'PREP']
+        self.assertEqual([(r[0], r[6]) for r in preps], [('2026-01-02', 1), ('2026-01-04', 1)])  # 掉榜日预备天数清零
+
+    def test_onlist_zero_or_negative_stays_active(self):
+        _, snaps = m.replay(days([{'x': 18000}] + [{'x': 0}] * 3 + [{'x': -500}]))
+        for d in ('2026-01-02', '2026-01-03', '2026-01-04', '2026-01-05'):
+            active = [r for r in snaps[d] if r[1] == 'x' and r[2] == 'MAINLINE']
+            self.assertEqual(len(active), 1)
+            self.assertEqual(active[0][8], 'ACTIVE')   # 在榜（哪怕零分负分）身份不灭
+
     def test_frozen_ordered_signals(self):
         import json
         import sqlite3
