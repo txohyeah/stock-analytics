@@ -191,13 +191,11 @@ def plan_size(strategy: str, r: dict) -> float:
 def ingest(csv_path: str, strategy: str, con: sqlite3.Connection) -> int:
     """把扫描器 CSV 写入信号池（幂等：UNIQUE 约束 + INSERT OR IGNORE）。"""
     if not Path(csv_path).exists():
-        print(f"⚠️ 找不到 {csv_path}，跳过 {strategy} 导入")
-        return 0
+        raise FileNotFoundError(f"找不到 {csv_path}，无法进行 {strategy} 导入")
     frame = pd.read_csv(csv_path, dtype=str).fillna("")
     cols = PULLBACK_COLS if strategy == "pullback" else IGNITION_COLS
     if not set(cols).issubset(frame.columns):
-        print(f"⚠️ {csv_path} 列不匹配（缺 {set(cols) - set(frame.columns)}），跳过")
-        return 0
+        raise ValueError(f"{csv_path} 列不匹配（缺 {set(cols) - set(frame.columns)}）")
     frame = frame.rename(columns=cols)
     if strategy == "ignition":
         frame = frame[frame["tier"] == "超跌起爆"]      # 只收超跌起爆档

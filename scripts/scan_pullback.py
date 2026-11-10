@@ -167,6 +167,8 @@ def main() -> int:
     if skipped:
         print(f"  跳过：{', '.join(skipped)}")
     if not rows:
+        if args.csv:
+            pd.DataFrame(columns=["信号日", "收盘价", "当日涨幅%", "RSI6", "距60日高点%", "量/5日均", "距上沿%", "参考止损", "距止损%", "重手", "名称", "分类", "量托确认", "OBV金叉确认", "量能确认", "代码"]).to_csv(args.csv, index=False, encoding="utf-8-sig")
         print("无信号。")
         return 0
 
@@ -179,6 +181,13 @@ def main() -> int:
     con.close()
     hits = hits[hits.trade_date.isin(window)]
     if hits.empty:
+        if args.csv:
+            hits.rename(columns=dict(
+                ts_code="代码", name="名称", category="分类", trade_date="信号日", close="收盘价",
+                stop="参考止损", stop_pct="距止损%", pct_chg="当日涨幅%", rsi="RSI6",
+                dd60="距60日高点%", vol5x="量/5日均", to_upper="距上沿%", heavy="重手",
+                liangtuo_ok="量托确认", obv_ok="OBV金叉确认", vol_confirm="量能确认",
+            )).to_csv(args.csv, index=False, encoding="utf-8-sig")
         print(f"最近 {args.days} 个交易日（{min(window)}~{max(window)}）无信号。")
         return 0
     hits["trade_date"] = pd.to_datetime(hits.trade_date, format="%Y%m%d").dt.strftime("%Y-%m-%d")

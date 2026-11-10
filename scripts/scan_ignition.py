@@ -228,6 +228,8 @@ def main() -> int:
     con.close()
 
     if not rows:
+        if args.csv:
+            pd.DataFrame(columns=["trade_date", "收盘价", "止损价", "距止损%", "当日涨幅%", f"RSI{IGNITION_RSI_PERIOD}", "当日上穿", "首次上穿", "位置达标", "形态干净", "距60日高点%", "距60日低点%", "60日日均振幅%", "量/昨量", "距金牛上沿%", "熊市通道中", "名称", "行业", "代码", "量托确认", "OBV金叉确认", "量能确认", "信号日", "位置档位", "tier_n", "band_rank", "离底档位"]).to_csv(args.csv, index=False, encoding="utf-8-sig")
         print("无信号。")
         return 0
     hits = pd.DataFrame(rows).drop_duplicates("ts_code")
