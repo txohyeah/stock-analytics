@@ -15,6 +15,7 @@ from app.db import read_stock_codes, read_trade_dates, upsert_dataframe
 from app.providers import FallbackProvider
 from app.storage import RowStore
 from app.sync.macro import sync_macro_calendar
+from app.sync.nbs import sync_nbs_house_price, sync_nbs_realestate
 from app.sync.oil import sync_sina_oil
 from app.tushare_client import TushareClient
 
@@ -54,6 +55,7 @@ class SyncContext:
     # per-stock datasets (income/balancesheet/cashflow/fina_indicator):
     # a batch of codes to sync; None means "whole universe from stock_basic".
     ts_codes: list[str] | None = None
+    mode: str = "daily"
 
 
 def today_yyyymmdd() -> str:
@@ -500,6 +502,8 @@ STRATEGIES: dict[str, SyncFunction] = {
     "macro_calendar": sync_macro_calendar,
     # 外盘原油日线（新浪公开接口，非 tushare；实现见 app/sync/oil.py）
     "sina_oil": sync_sina_oil,
+    "nbs_realestate": sync_nbs_realestate,
+    "nbs_house_price": sync_nbs_house_price,
 }
 
 
@@ -516,6 +520,7 @@ def run_dataset(ctx: SyncContext, dataset: Dataset, start_date: str, end_date: s
             if dataset.name in {"daily", "adj_factor"} and ctx.ts_codes
             else STRATEGIES[dataset.strategy]
         )
+        ctx.mode = mode
         result = strategy(ctx, dataset, start_date, end_date, ts_code)
         fetched, affected = result
     except Exception as exc:

@@ -12,7 +12,7 @@
 
 ## 2. 数据集（`app/sync/registry.py`）
 
-| dataset | tushare 接口 | 表 | 主键 | 策略 | 覆盖（未注明时为 2026-09-16 实测） |
+| dataset | 数据源 / 接口 | 表 | 主键 | 策略 | 覆盖（未注明时为 2026-09-16 实测） |
 |---|---|---|---|---|---|
 | `sf_month` | sf_month | sf_month | month | basic（全量） | 200201 → 202607 |
 | `cn_m` | cn_m | cn_m | month | basic（全量） | 197801 → 202607 |
@@ -20,12 +20,14 @@
 | `cn_ppi` | cn_ppi | cn_ppi | month | basic（全量） | 197812 → **202608** |
 | `cn_gdp` | cn_gdp | cn_gdp | quarter | basic（全量） | 1952Q4 → 2026Q2 |
 | `cn_pmi` | cn_pmi | cn_pmi | month | basic（全量） | 200501 起，预核至 202610 共 262 行 |
+| `cn_realestate` | 国家统计局 | cn_realestate | month | nbs_realestate | 202609–202610 实测 |
+| `cn_house_price` | 国家统计局 | cn_house_price | month,city | nbs_house_price | 202609–202610 实测 |
 | `macro_calendar` | eco_cal | macro_calendar | date,time,country,event | macro_calendar | 2018-01-07 → 至今 |
 | `shibor` | shibor | shibor | date | date_range | 2018-01-02 → 今日 |
 | `margin` | margin | margin | trade_date,exchange_id | date_range | 2018-01-02 → 最新交易日 |
 | `moneyflow_hsgt` | moneyflow_hsgt | moneyflow_hsgt | trade_date | date_range | 2018-01-02 → 最新交易日 |
 
-分组（`app/cli.py` GROUPS）：`macro_monthly`（6 个月度序列）、`macro_daily`（日历 + 三个日频）、`macro`（两者）。
+分组（`app/cli.py` GROUPS）：`macro_monthly`（8 个月度序列）、`macro_daily`（日历 + 三个日频）、`macro`（两者）。
 
 ### PMI 指数（`cn_pmi`）
 
@@ -46,6 +48,61 @@ Tushare `cn_pmi` 每次拉取全量。每个报告月（`month`，`YYYYMM`）一
 | `pmi020100` | 非制造业商务活动 |
 | `pmi020200` | 非制造业新订单 |
 | `pmi030000` | 综合PMI产出 |
+
+### 全国房地产月报（`cn_realestate`）
+
+SQLite 按报告月 `month`（`YYYYMM`）保存一行。`release_date`（`YYYYMMDD`）为发布日，
+`source_url` 为统计局报告页，`definition_version` 标识已识别的销售统计口径。
+各数值均为可空 REAL，同比以百分数原值保存（例如 −13.7 表示 −13.7%）。
+
+| 全国总计指标 | 绝对量字段 | 单位 | 同比字段（%） |
+|---|---|---|---|
+| 房地产开发投资 | `investment_ytd` | 亿元 | `investment_ytd_yoy` |
+| 房屋施工面积 | `construction_area_ytd` | 万平方米 | `construction_area_ytd_yoy` |
+| 房屋新开工面积 | `starts_area_ytd` | 万平方米 | `starts_area_ytd_yoy` |
+| 房屋竣工面积 | `completion_area_ytd` | 万平方米 | `completion_area_ytd_yoy` |
+| 新建商品房销售面积 | `sales_area_ytd` | 万平方米 | `sales_area_ytd_yoy` |
+| 新建商品房销售额 | `sales_amount_ytd` | 亿元 | `sales_amount_ytd_yoy` |
+| 商品房待售面积 | `for_sale_area_end` | 万平方米 | `for_sale_area_end_yoy` |
+| 房地产开发企业本年到位资金 | `funds_ytd` | 亿元 | `funds_ytd_yoy` |
+
+2 月行保存 1–2 月合报累计，通常无 1 月单报。查询端仅对可加总流量在同年相邻、
+同口径且两期数值齐备时派生单月值，3 月可减 1–2 月累计。1–2 月合报留空两个单月，
+年初禁止与上年 12 月相减，负差应告警并暂停对应单月值。施工面积是累计覆盖，
+待售面积为月末存量，二者均不做单月差分。累计同比直接使用官方发布值。
+
+数据来源为国家统计局「数据发布」索引及归档。优先下载 XLSX 表1，按标题、表头、
+单位和八个总计指标校验；附件不可用或校验失败时读取同一期网页表1。双路失败冻结
+该期并告警。已发现的失败期进入 `cn_realestate_pending`，补抓成功后退队。
+单期事务检查发布日期与定义版本，旧版不覆盖新版，空值沿用旧值。
+HTTPS 限制在统计局域名，连接/读取超时 5/15 秒，串行请求至少间隔 1.5 秒。
+429、5xx 和超时最多重试两次（3/9 秒），优先按 `Retry-After` 等待。
+
+`macro_monthly` 沿用 21:40 调度，日常扫描北京时间本月及前两个月，并重试已发现的
+积压期，抓取软预算为五分钟。未发布月份可无新增。历史模式用
+`sync cn_realestate --history --start YYYYMMDD --end YYYYMMDD` 指定报告月窗口，
+缺失期写入失败记录。
+
+### 70 城房价月报（`cn_house_price`）
+
+SQLite 主键为 `(month, city)`，报告月用 `YYYYMM`，城市按官方名称去排版空白。
+`release_date`（`YYYYMMDD`）记录发布日期，`source_url` 记录官方报告页。
+
+| REAL 字段 | 官方总指数 |
+|---|---|
+| `new_yoy_index` | 新建商品住宅同比，上年同月 = 100 |
+| `new_mom_index` | 新建商品住宅环比，上月 = 100 |
+| `used_yoy_index` | 二手住宅同比，上年同月 = 100 |
+| `used_mom_index` | 二手住宅环比，上月 = 100 |
+
+只使用 HTML 表1和表2，展开左右两栏。面积分类表跳过，累计平均列只用于核对重复表。
+新房和二手房各需恰好 70 个不同城市，城市集合须一致，同期重复表须逐值一致。
+整期校验成功后在一个事务内写入指数原值，涨跌幅由查询端按指数减 100 计算。
+校验不通过时整期冻结、告警并保留旧行。已发现的失败期通过
+`cn_house_price_pending` 记录供日常补抓。抓取、限流、历史参数和调度沿用全国地产。
+1 月有独立月报，两栏各为城市、环比及同比。从 2026 年 1 月开始，统计局采用 2025 年
+作为新一轮对比基期并调整权数，`definition_version` 标记为 `nbs-70city-v2`，
+此前报告使用 `nbs-70city-v1`。
 
 ## 3. 发布日历口径
 

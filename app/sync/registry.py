@@ -112,6 +112,8 @@ DATASETS: dict[str, Dataset] = {
     "cn_cpi": Dataset("cn_cpi", "cn_cpi", "cn_cpi", ("month",), "basic"),
     "cn_ppi": Dataset("cn_ppi", "cn_ppi", "cn_ppi", ("month",), "basic"),
     "cn_gdp": Dataset("cn_gdp", "cn_gdp", "cn_gdp", ("quarter",), "basic"),
+    "cn_house_price": Dataset("cn_house_price", "", "cn_house_price", ("month", "city"), "nbs_house_price"),
+    "cn_realestate": Dataset("cn_realestate", "", "cn_realestate", ("month",), "nbs_realestate"),
     "cn_pmi": Dataset(
         "cn_pmi", "cn_pmi", "cn_pmi", ("month",), "basic",
         default_params={
@@ -180,7 +182,7 @@ DAILY_ORDER = (
 FINANCE_ORDER = ("fina_indicator", "income", "balancesheet", "cashflow")
 
 # 宏观：月度序列（对应研报里常见的"社融/信贷/M2/CPI/PPI"核对）
-MACRO_MONTHLY_ORDER = ("sf_month", "cn_m", "cn_cpi", "cn_ppi", "cn_gdp", "cn_pmi")
+MACRO_MONTHLY_ORDER = ("sf_month", "cn_m", "cn_cpi", "cn_ppi", "cn_gdp", "cn_pmi", "cn_realestate", "cn_house_price")
 # 宏观：日频（发布日历 + 资金面/杠杆资金 + 外部条件变量），不依赖交易日历（宏观数据周末也会公布）
 MACRO_DAILY_ORDER = ("macro_calendar", "shibor", "margin", "moneyflow_hsgt", "oil_global", "us_tycr", "fx_daily")
 MACRO_ORDER = MACRO_MONTHLY_ORDER + MACRO_DAILY_ORDER
