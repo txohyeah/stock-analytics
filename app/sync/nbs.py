@@ -22,8 +22,9 @@ BEIJING = timezone(timedelta(hours=8))
 ATTACHMENT = re.compile(r"P020[^/]*\.xlsx")
 ARTICLE = re.compile(r"t(\d{8})_\d+\.html")
 REPORT_TITLE = re.compile(
-    r"(\d{4})年(?:(?:1[-—–－至~～](\d{1,2})|(\d{1,2}))月份?|全年)?"
-    r"全国房地产(?:市场基本情况|开发投资和销售情况|开发和销售情况)"
+    r"(\d{4})年(?:(?:1[-—–－至~～](\d{1,2})|(\d{1,2}))月份?|上半年|全年)?"
+    r"全国房地产(?:市场基本情况|开发投资(?:和销售情况)?|开发和销售情况)"
+    r"(?:(?:增长|下降)[0-9]+(?:\.[0-9]+)?%)?"
 )
 
 METRICS = {
@@ -133,7 +134,10 @@ def report_month(title):
     if not match:
         return None
     year, cumulative, single = match.groups()
-    month = int(cumulative or single or 12)
+    if "上半年" in match.group(0):
+        month = 6
+    else:
+        month = int(cumulative or single or 12)
     return f"{year}{month:02d}" if 1 <= month <= 12 else None
 
 
@@ -143,6 +147,7 @@ class ReleasePage(HTMLParser):
         self.links = []
         self.headings = []
         self.table_titles = []
+        self.publication_dates = []
         self.tables = []
         self.table_contexts = []
         self._table_context = []
@@ -177,6 +182,8 @@ class ReleasePage(HTMLParser):
             self._cell = (attrs, [])
 
     def handle_data(self, data):
+        for match in re.finditer(r"(?<!\d)(\d{4})/(\d{1,2})/(\d{1,2})\s+\d{1,2}:\d{2}", data):
+            self.publication_dates.append("".join(part.zfill(2) for part in match.groups()))
         if not self._table_depth:
             self._table_context.append(data)
         elif self._in_caption and self._table_depth == 1:
@@ -275,7 +282,7 @@ def number(value, *, yoy=False, excel_percent=False):
 def table_header(values):
     return (len(values) == 3 and compact(values[0]) == "指标"
             and compact(values[1]) in {"绝对量", "绝对数"}
-            and compact(values[2]) in {"同比增长", "同比增长(%)"})
+            and compact(values[2]) in {"同比增长", "同比增长(%)", "比上年增长", "比上年增长(%)"})
 
 
 def parse_metrics(rows):
@@ -370,8 +377,20 @@ def article_date(url):
     return ARTICLE.fullmatch(posixpath.basename(urlsplit(url).path))[1]
 
 
+def release_date(page, url, month):
+    stamped = article_date(url)
+    if stamped != "20230203" or month >= "202302":
+        return stamped
+    # The migration URL date is not the original publication date.
+    dates = {value for value in page.publication_dates if month <= value[:6] <= shift_month(
+        datetime.strptime(month, "%Y%m").date(), 2
+    ).strftime("%Y%m")}
+    if len(dates) != 1:
+        raise ReportValidationError(f"{month} 迁移页缺少可确认的原始发布日期")
+    return dates.pop()
+
+
 def fetch_report(fetch, url, month):
-    released = article_date(url)
     page = ReleasePage(fetch(url))
     if {period for title in page.headings if (period := report_month(title))} != {month}:
         raise ValueError(f"地产发布页标题与报告期 {month} 不一致")
@@ -385,7 +404,8 @@ def fetch_report(fetch, url, month):
     else:
         version, metrics = parse_html(page, month)
         logger.info("cn_realestate %s 使用 HTML 表1", month)
-    return dict(month=month, release_date=released, source_url=url, definition_version=version, **metrics)
+    return dict(month=month, release_date=release_date(page, url, month), source_url=url,
+                definition_version=version, **metrics)
 
 
 def shift_month(value, offset):
@@ -440,11 +460,13 @@ class ReportValidationError(ValueError):
     """A published period failed validation and must stay frozen."""
 
 
-def sync_nbs_monthly(ctx, dataset, months, month_from_title, ingest, failure_message):
+def sync_nbs_monthly(ctx, dataset, months, month_from_title, ingest, failure_message, *, pending_months=None):
     store = ctx.store
     name = dataset.name
     if store.driver != "sqlite":
         raise ValueError(f"{name} 需要 SQLite")
+    if pending_months is not None:
+        months = months & pending_months
     if not months:
         return 0, 0
 
@@ -455,12 +477,13 @@ def sync_nbs_monthly(ctx, dataset, months, month_from_title, ingest, failure_mes
         month TEXT NOT NULL, source_url TEXT NOT NULL, PRIMARY KEY (month, source_url)
     )""")
     pending = {}
-    if not history:
-        for month, url in store.query(f"SELECT month, source_url FROM {pending_table}"):
+    for month, url in store.query(f"SELECT month, source_url FROM {pending_table}"):
+        if not history or month in months:
             pending.setdefault(month, []).append(url)
     failures = []
+    discover_months = months - pending.keys() if history else months
     try:
-        reports = discover(fetch, months, month_from_title)
+        reports = discover(fetch, discover_months, month_from_title) if discover_months and pending_months is None else {}
     except (OSError, HTTPException, ValueError) as exc:
         reports = {}
         failures.append(f"发布索引: {exc}")
@@ -472,8 +495,8 @@ def sync_nbs_monthly(ctx, dataset, months, month_from_title, ingest, failure_mes
             (month, url),
         )
     store.commit()
-    if history:
-        failures.extend(f"{month}: 官方发布索引未找到" for month in sorted(months - reports.keys()))
+    if history and pending_months is None:
+        failures.extend(f"{month}: 官方发布索引未找到" for month in sorted(months - reports.keys() - pending.keys()))
     for month, urls in pending.items():
         reports[month] = sorted(
             set(reports.get(month, [])) | set(urls),
@@ -483,7 +506,7 @@ def sync_nbs_monthly(ctx, dataset, months, month_from_title, ingest, failure_mes
     for month, urls in sorted(reports.items(), reverse=True):
         for url in urls:
             try:
-                released, fetched_rows, affected_rows = ingest(fetch, url, month)
+                fetched_rows, affected_rows = ingest(fetch, url, month)
             except ReportValidationError as exc:
                 failures.append(f"{month}: {exc}，已有数据冻结")
                 logger.warning("%s %s 校验失败，冻结该期: %s", name, month, exc)
@@ -496,7 +519,7 @@ def sync_nbs_monthly(ctx, dataset, months, month_from_title, ingest, failure_mes
             # A valid mirror retires older and same-day candidates for the month.
             retired = set(urls) | set(pending.get(month, []))
             for candidate in retired:
-                if article_date(candidate) <= released:
+                if article_date(candidate) <= article_date(url):
                     store.execute(
                         f"DELETE FROM {pending_table} WHERE month = ? AND source_url = ?",
                         (month, candidate),
@@ -512,14 +535,15 @@ def sync_nbs_monthly(ctx, dataset, months, month_from_title, ingest, failure_mes
     return fetched, affected
 
 
-def sync_nbs_realestate(ctx, dataset, start_date, end_date, ts_code):
+def sync_nbs_realestate(ctx, dataset, start_date, end_date, ts_code, *, pending_months=None):
     months = report_window(start_date, end_date, ctx.mode, datetime.now(BEIJING).date())
 
     def ingest(fetch, url, month):
         row = fetch_report(fetch, url, month)
-        return row["release_date"], 1, write_report(ctx.store, dataset, row)
+        return 1, write_report(ctx.store, dataset, row)
 
-    return sync_nbs_monthly(ctx, dataset, months, report_month, ingest, "XLSX / HTML 均无法取得有效数据")
+    return sync_nbs_monthly(ctx, dataset, months, report_month, ingest,
+                            "XLSX / HTML 均无法取得有效数据", pending_months=pending_months)
 
 
 HOUSE_PRICE_TITLE = re.compile(r"(\d{4})年(\d{1,2})月份?70个大中城市商品住宅销售价格变动情况")
@@ -536,35 +560,57 @@ def house_price_month(title):
     return None
 
 
-def parse_house_price_table(table, month):
+def parse_house_price_table(table, month, *, fixed_base=None):
     rows = [tuple(map(compact, row)) for row in expand_table(table)]
     january = month.endswith("01")
-    headers = ("城市", "环比", "同比")
-    bases = ("上月=100", "上年同月=100")
-    if not january:
-        headers += (f"1-{int(month[-2:])}月平均",)
-        bases += ("上年同期=100",)
-    width = len(headers)
-    expected_bases = (("城市", *bases), ("", *bases))
-    combined = (headers[0], *(label + base for label, base in zip(headers[1:], bases)))
-    for i, row in enumerate(rows):
-        if row == headers * 2 and i + 1 < len(rows):
-            next_row = rows[i + 1]
-            if len(next_row) == 2 * width and all(
-                next_row[start:start + width] in expected_bases for start in (0, width)
-            ):
-                data = rows[i + 2:]
+    fixed_header = ("城市", "环比", "同比", "定基")
+    if fixed_base is None:
+        for index, row in enumerate(rows):
+            if len(row) == 8 and row == fixed_header * 2 and index + 1 < len(rows):
+                next_row = rows[index + 1]
+                match = re.fullmatch(r"(\d{4})年=100", next_row[3]) if len(next_row) == 8 else None
+                if match:
+                    fixed_base = match.group(1)
                 break
-        if row == combined * 2:
-            data = rows[i + 1:]
-            break
+    variants = []
+    head = ("城市", "环比", "同比")
+    base = ("上月=100", "上年同月=100")
+    if fixed_base:
+        variants.append((head + ("定基",), base + (f"{fixed_base}年=100",)))
+    elif january:
+        variants.append((head, base))
+        # 2023-01 起 1 月表也带「累计」第三列
+        variants.append((head + ("累计",), base + ("上年同期=100",)))
     else:
+        variants.append((head + (f"1-{int(month[-2:])}月平均",), base + ("上年同期=100",)))
+        # 2023-01 的页面第三列标题直接写「累计」
+        variants.append((head + ("累计",), base + ("上年同期=100",)))
+    data = None
+    for headers, bases in variants:
+        width = len(headers)
+        expected_bases = (("城市", *bases), ("", *bases))
+        combined = (headers[0], *(label + base for label, base in zip(headers[1:], bases)))
+        for i, row in enumerate(rows):
+            if row == headers * 2 and i + 1 < len(rows):
+                next_row = rows[i + 1]
+                if len(next_row) == 2 * width and all(
+                    next_row[start:start + width] in expected_bases for start in (0, width)
+                ):
+                    data = rows[i + 2:]
+                    break
+            if row == combined * 2:
+                data = rows[i + 1:]
+                break
+        if data is not None:
+            break
+    if data is None:
         raise ReportValidationError("70 城总指数表头或比较基数无效")
 
+    data = [row for row in data if any(row)]
+    if fixed_base and len(data) != 35:
+        raise ReportValidationError(f"70 城旧版总指数表实际有 {len(data)} 个数据行")
     cities = {}
     for row in data:
-        if not any(row):
-            continue
         if len(row) != 2 * width:
             raise ReportValidationError("70 城总指数数据列数无效")
         for start in (0, width):
@@ -583,9 +629,50 @@ def parse_house_price_table(table, month):
     return cities
 
 
+def legacy_house_price_tables(page, month):
+    candidates = []
+    header = ("城市", "环比", "同比", "定基")
+    for table in page.tables:
+        # Ignore hotspot comparison and area breakdowns before inspecting headers.
+        if len(table) not in (36, 37, 38):
+            continue
+        rows = [tuple(map(compact, row)) for row in expand_table(table)]
+        for index, row in enumerate(rows):
+            if len(row) != 8:
+                continue
+            base = re.fullmatch(r"定基(2015|2020)年=100", row[3])
+            if row == header * 2 or base:
+                # The declared baseline must match on both sides of the table.
+                if not base and index + 1 < len(rows) and len(rows[index + 1]) == 8:
+                    base = re.fullmatch(r"(2015|2020)年=100", rows[index + 1][3])
+                if not base:
+                    raise ReportValidationError("70 城旧版定基表比较基数无效")
+                candidates.append(parse_house_price_table(table, month, fixed_base=base[1]))
+                break
+    if not candidates:
+        return {}
+    if len(candidates) < 2 or any(
+        table != candidates[index % 2] for index, table in enumerate(candidates[2:], start=2)
+    ):
+        raise ReportValidationError("70 城旧版总指数表缺失或重复表数值不一致")
+    return dict(zip(("1", "2"), candidates[:2]))
+
+
 def parse_house_price(page, month):
     if {period for title in page.headings if (period := house_price_month(title))} != {month}:
         raise ReportValidationError(f"70 城发布页标题与报告期 {month} 不一致")
+    totals = legacy_house_price_tables(page, month) if month < "202201" else {}
+    if not totals:
+        totals = modern_house_price_tables(page, month)
+    if totals.keys() != {"1", "2"} or totals["1"].keys() != totals["2"].keys():
+        raise ReportValidationError("70 城新房和二手房总指数表缺失或城市集合不一致")
+    return [
+        (city, new[1], new[0], totals["2"][city][1], totals["2"][city][0])
+        for city, new in sorted(totals["1"].items())
+    ]
+
+
+def modern_house_price_tables(page, month):
     totals = {}
     for table, context in zip(page.tables, page.table_contexts):
         matches = list(HOUSE_PRICE_TABLE.finditer(compact("".join(context))))
@@ -602,12 +689,7 @@ def parse_house_price(page, month):
         if key in totals and totals[key] != cities:
             raise ReportValidationError(f"70 城表{key}重复表数值不一致")
         totals[key] = cities
-    if totals.keys() != {"1", "2"} or totals["1"].keys() != totals["2"].keys():
-        raise ReportValidationError("70 城新房和二手房总指数表缺失或城市集合不一致")
-    return [
-        (city, new[1], new[0], totals["2"][city][1], totals["2"][city][0])
-        for city, new in sorted(totals["1"].items())
-    ]
+    return totals
 
 
 def write_house_price(store, dataset, month, released, url, prices):
@@ -647,13 +729,15 @@ def write_house_price(store, dataset, month, released, url, prices):
         raise
 
 
-def sync_nbs_house_price(ctx, dataset, start_date, end_date, ts_code):
+def sync_nbs_house_price(ctx, dataset, start_date, end_date, ts_code, *, pending_months=None):
     months = report_window(start_date, end_date, ctx.mode, datetime.now(BEIJING).date(), include_january=True)
 
     def ingest(fetch, url, month):
-        prices = parse_house_price(ReleasePage(fetch(url)), month)
-        released = article_date(url)
+        page = ReleasePage(fetch(url))
+        prices = parse_house_price(page, month)
+        released = release_date(page, url, month)
         affected = write_house_price(ctx.store, dataset, month, released, url, prices)
-        return released, len(prices), affected
+        return len(prices), affected
 
-    return sync_nbs_monthly(ctx, dataset, months, house_price_month, ingest, "70 城官方报告无有效数据")
+    return sync_nbs_monthly(ctx, dataset, months, house_price_month, ingest,
+                            "70 城官方报告无有效数据", pending_months=pending_months)
