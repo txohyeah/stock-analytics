@@ -20,8 +20,8 @@
 | `cn_ppi` | cn_ppi | cn_ppi | month | basic（全量） | 197812 → **202608** |
 | `cn_gdp` | cn_gdp | cn_gdp | quarter | basic（全量） | 1952Q4 → 2026Q2 |
 | `cn_pmi` | cn_pmi | cn_pmi | month | basic（全量） | 200501 起，预核至 202610 共 262 行 |
-| `cn_realestate` | 国家统计局 | cn_realestate | month | nbs_realestate | 202609–202610 实测 |
-| `cn_house_price` | 国家统计局 | cn_house_price | month,city | nbs_house_price | 202609–202610 实测 |
+| `cn_realestate` | 国家统计局 | cn_realestate | month | nbs_realestate | 201802–202610，97 行 |
+| `cn_house_price` | 国家统计局 | cn_house_price | month,city | nbs_house_price | 201801–202610，106 月 × 70 城 |
 | `macro_calendar` | eco_cal | macro_calendar | date,time,country,event | macro_calendar | 2018-01-07 → 至今 |
 | `shibor` | shibor | shibor | date | date_range | 2018-01-02 → 今日 |
 | `margin` | margin | margin | trade_date,exchange_id | date_range | 2018-01-02 → 最新交易日 |
