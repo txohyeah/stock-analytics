@@ -12,21 +12,42 @@
 
 ## 2. 数据集（`app/sync/registry.py`）
 
-| dataset | tushare 接口 | 表 | 主键 | 策略 | 覆盖（实测 2026-09-16） |
+| dataset | tushare 接口 | 表 | 主键 | 策略 | 覆盖（未注明时为 2026-09-16 实测） |
 |---|---|---|---|---|---|
 | `sf_month` | sf_month | sf_month | month | basic（全量） | 200201 → 202607 |
 | `cn_m` | cn_m | cn_m | month | basic（全量） | 197801 → 202607 |
 | `cn_cpi` | cn_cpi | cn_cpi | month | basic（全量） | 195112 → **202608** |
 | `cn_ppi` | cn_ppi | cn_ppi | month | basic（全量） | 197812 → **202608** |
 | `cn_gdp` | cn_gdp | cn_gdp | quarter | basic（全量） | 1952Q4 → 2026Q2 |
+| `cn_pmi` | cn_pmi | cn_pmi | month | basic（全量） | 200501 起，预核至 202610 共 262 行 |
 | `macro_calendar` | eco_cal | macro_calendar | date,time,country,event | macro_calendar | 2018-01-07 → 至今 |
 | `shibor` | shibor | shibor | date | date_range | 2018-01-02 → 今日 |
 | `margin` | margin | margin | trade_date,exchange_id | date_range | 2018-01-02 → 最新交易日 |
 | `moneyflow_hsgt` | moneyflow_hsgt | moneyflow_hsgt | trade_date | date_range | 2018-01-02 → 最新交易日 |
 
-分组（`app/cli.py` GROUPS）：`macro_monthly`（5 个月度序列）、`macro_daily`（日历 + 三个日频）、`macro`（两者）。
+分组（`app/cli.py` GROUPS）：`macro_monthly`（6 个月度序列）、`macro_daily`（日历 + 三个日频）、`macro`（两者）。
 
-## 3. 三个必须知道的口径坑
+### PMI 指数（`cn_pmi`）
+
+Tushare `cn_pmi` 每次拉取全量。每个报告月（`month`，`YYYYMM`）一行，作为 upsert 唯一键。
+以下字段以点为单位，按原值入库，不做季节调整，缺值保留 NULL。50 为荣枯线。
+2026-11-19 预核覆盖 2005-01 至 2026-10，共 262 行，制造业新订单和产成品库存均为 262 行非空。
+`eco_cal` 继续提供 PMI 发布事件、市场预期及预期差所需数据。
+
+| 字段 | 指标 |
+|---|---|
+| `pmi010000` | 制造业PMI |
+| `pmi010400` | 制造业生产 |
+| `pmi010500` | 制造业新订单 |
+| `pmi010600` | 制造业供应商配送时间 |
+| `pmi010700` | 制造业原材料库存 |
+| `pmi010800` | 制造业从业人员 |
+| `pmi011400` | 制造业产成品库存 |
+| `pmi020100` | 非制造业商务活动 |
+| `pmi020200` | 非制造业新订单 |
+| `pmi030000` | 综合PMI产出 |
+
+## 3. 发布日历口径
 
 1. **eco_cal 单次最多 100 行**，区间一宽就被**静默截断**（一次查 2024-01..2026-09 只回来 100 行）
    → `sync_macro_calendar` 按**自然月分块**，触到 100 行再自动拆半月。别删这段分块逻辑。
@@ -44,13 +65,15 @@ pre_value=660.0B 对不上 7 月实际的 1,410.0B（疑数据源脏行）→ �
    `sync_macro_calendar` 每次实际拉取 `[start, max(end, 今天+45天)]`，
    否则 5 天回看的增量窗口**永远看不到未来事件**；事件公布后同主键行被 upsert 补上实际值。
 
-## 4. 调度
+## 4. 调度（北京时间）
 
 ```
 10 20 * * 1-5  run_sync.sh market          # 原有：行情/财务
-30 21 * * *    run_sync.sh macro_daily     # 新增：日历 + shibor/两融/北向（不判交易日，宏观周末也发）
-40 21 * * *    run_sync.sh macro_monthly   # 新增：5 个月度序列（全量拉取，幂等，每天跑不会漏发布）
+30 21 * * *    run_sync.sh macro_daily     # 日历 + shibor/两融/北向（不判交易日，宏观周末也发）
+40 21 * * *    run_sync.sh macro_monthly   # 六组月度/季度序列全量刷新
 ```
+
+站点宏观同步每天 21:50 运行，读取当晚已写入本地库的数据。
 
 月度序列不加日期参数：实测 `sf_month` 传 `start_month` 会被忽略、仍返回全量（295 行），
 全量只有几百行，每天重拉 + 幂等 upsert 反而最稳。
@@ -96,7 +119,6 @@ where event like '中国社会融资%' order by date desc limit 6;
 
 - **信贷分项**（居民 −2,029 亿、企业中长贷 3,200 亿）：tushare 无接口，需爬央行官网；
 - **中债国债收益率曲线** `yc_cb`：token 无权限；
-- `cn_pmi`：接口存在但字段大面积 NaN，PMI 改用 eco_cal（财新 PMI 有实际/预期）；
 - `shibor_lpr`：有权限但**频次 1 次/小时**，未纳入定时。
 
 ---

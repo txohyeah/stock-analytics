@@ -2,12 +2,13 @@
 
 两类宏观数据：
 
-1. **月度序列**（sf_month 社融 / cn_m 货币供应 / cn_cpi / cn_ppi / cn_gdp）
+1. **月度序列**（sf_month 社融 / cn_m 货币供应 / cn_cpi / cn_ppi / cn_gdp / cn_pmi）
    历史总量只有几百行，走 registry 里现成的 ``basic`` 策略一次全量拉取，
    幂等 upsert，不需要日期参数（实测 ``sf_month`` 传 start_month 会被忽略）。
+   PMI 指数序列由 Tushare ``cn_pmi`` 全量提供。
 
 2. **宏观发布日历**（tushare ``eco_cal`` → 表 ``macro_calendar``）
-   这是"预期差"的来源：每行是"某次宏观数据发布"，带
+   ``eco_cal`` 继续提供包括 PMI 在内的发布事件和预期差所需数据。每行带
    ``value``（实际公布）/ ``fore_value``（市场预期）/ ``pre_value``（上月实际）。
    两个坑：
    - **单次最多返回 100 行**，区间一宽就被静默截断（一次性查 2024-01..2026-09
