@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>龙虎榜信号 · 20261123</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1a1d21; --ink-2:#5b636e;
+    --line:#e3e6ea; --red:#d32f2f; --green:#0f8a4a; --accent:#b3261e;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:24px 14px 40px; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.55;
+  }
+  .wrap{max-width:780px; margin:0 auto;}
+  .head{
+    background:var(--card); border-radius:14px; padding:20px 20px 18px;
+    box-shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px -12px rgba(16,24,40,.10);
+    border-top:3px solid var(--accent);
+  }
+  h1{font-size:19px; margin:0 0 10px; letter-spacing:.3px; font-weight:700;}
+  .stats{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px;}
+  .pill{
+    font-size:13px; padding:4px 11px; border-radius:999px;
+    background:#f1f3f5; color:var(--ink); font-variant-numeric:tabular-nums;
+  }
+  .pill b{font-weight:700;}
+  .pill.up{background:#fdecec; color:var(--red);}
+  .pill.down{background:#e9f6ef; color:var(--green);}
+  .rule{font-size:12.5px; color:var(--ink-2); margin:0;}
+  .group{
+    background:var(--card); border-radius:14px; margin-top:14px; overflow:hidden;
+    box-shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px -14px rgba(16,24,40,.10);
+  }
+  .group h2{
+    font-size:14.5px; margin:0; padding:13px 16px; border-bottom:1px solid var(--line);
+    font-weight:700; display:flex; align-items:center; gap:8px;
+  }
+  .group.sell h2{color:var(--green);}
+  .group.buy h2{color:var(--red);}
+  .group.mix h2{color:#a15c00;}
+  table{width:100%; border-collapse:collapse; font-size:13px;}
+  th,td{padding:9px 10px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{
+    font-size:11.5px; font-weight:600; color:var(--ink-2); background:#fafbfc;
+    white-space:nowrap; letter-spacing:.2px;
+  }
+  tr:last-child td{border-bottom:none;}
+  td.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; color:var(--ink-2); white-space:nowrap;}
+  .name{font-weight:600; white-space:nowrap;}
+  .up{color:var(--red);}
+  .down{color:var(--green);}
+  .mixcell{font-size:12px; color:var(--ink-2); white-space:nowrap;}
+  .reason{font-size:12px; color:var(--ink-2); min-width:150px;}
+  .badge{
+    display:inline-block; font-size:11px; padding:1px 6px; border-radius:4px;
+    background:#fff4e5; color:#a15c00; margin-right:4px; white-space:nowrap;
+  }
+  .sector{margin-top:14px; background:var(--card); border-radius:14px; padding:16px 18px;
+    box-shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px -14px rgba(16,24,40,.10);}
+  .sector h3{font-size:13.5px; margin:0 0 8px; font-weight:700;}
+  .sector h3.up{color:var(--red);}
+  .sector h3.down{color:var(--green);}
+  .sector ul{margin:0; padding-left:18px; font-size:12.5px; color:var(--ink-2);}
+  .sector li{margin:3px 0;}
+  .foot{
+    margin-top:16px; font-size:11.5px; color:var(--ink-2); line-height:1.7;
+    background:var(--card); border-radius:12px; padding:14px 16px; border-left:3px solid var(--line);
+  }
+  .foot b{color:var(--ink); font-weight:600;}
+  @media (max-width:520px){
+    th.hide-sm, td.hide-sm{display:none;}
+    .reason{min-width:0;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <h1>🐉 龙虎榜信号 · 20261123</h1>
+    <div class="stats">
+      <span class="pill">上榜 <b>64</b> 只（剔除 <b>8</b>）</span>
+      <span class="pill up">超买 <b>5</b></span>
+      <span class="pill down">超卖 <b>1</b></span>
+    </div>
+    <p class="rule">规则：净买≥买额40%（净额≥2亿放宽30%），净额下限1亿</p>
+  </div>
+
+  <div class="group sell">
+    <h2>🟢 机构撤退（超卖·机构席位卖出占比达标）：1 只</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>代码</th><th>名称</th><th class="num">涨跌%</th><th class="num">净额(万)</th>
+          <th class="hide-sm">成分</th><th class="hide-sm">备注</th><th>上榜原因</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="code">301218.SZ</td>
+          <td class="name">华是科技</td>
+          <td class="num up">20.00</td>
+          <td class="num down">-22,659</td>
+          <td class="mixcell hide-sm">构64 游36 北0</td>
+          <td class="mixcell hide-sm">—</td>
+          <td class="reason">日振幅值达到30%的前5只证券</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="group buy">
+    <h2>🔴 游资打板（超买·营业部资金主导）：3 只</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>代码</th><th>名称</th><th class="num">涨跌%</th><th class="num">净额(万)</th>
+          <th class="hide-sm">成分</th><th class="hide-sm">备注</th><th>上榜原因</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="code">600156.SH</td>
+          <td class="name">华升股份</td>
+          <td class="num up">9.98</td>
+          <td class="num up">10,154</td>
+          <td class="mixcell hide-sm">构0 游100 北0</td>
+          <td class="mixcell hide-sm">—</td>
+          <td class="reason">有价格涨跌幅限制的日价格振幅达到</td>
+        </tr>
+        <tr>
+          <td class="code">002642.SZ</td>
+          <td class="name">荣联科技</td>
+          <td class="num up">10.06</td>
+          <td class="num up">13,881</td>
+          <td class="mixcell hide-sm">构14 游86 北0</td>
+          <td class="mixcell hide-sm"><span class="badge">3日榜</span></td>
+          <td class="reason">连续三个交易日内，涨幅偏离值累计</td>
+        </tr>
+        <tr>
+          <td class="code">601188.SH</td>
+          <td class="name">龙江交通</td>
+          <td class="num up">10.02</td>
+          <td class="num up">22,027</td>
+          <td class="mixcell hide-sm">构0 游100 北0</td>
+          <td class="mixcell hide-sm">—</td>
+          <td class="reason">有价格涨跌幅限制的日价格振幅达到</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="group buy">
+    <h2>🔴 共振拉升（超买·机构+游资同买）：1 只</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>代码</th><th>名称</th><th class="num">涨跌%</th><th class="num">净额(万)</th>
+          <th class="hide-sm">成分</th><th class="hide-sm">备注</th><th>上榜原因</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="code">002242.SZ</td>
+          <td class="name">九阳股份</td>
+          <td class="num up">10.01</td>
+          <td class="num up">32,175</td>
+          <td class="mixcell hide-sm">构30 游45 北25</td>
+          <td class="mixcell hide-sm">—</td>
+          <td class="reason">日涨幅偏离值达到7%的前5只证券</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="group mix">
+    <h2>🔴 其他超买（成分分散）：1 只</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>代码</th><th>名称</th><th class="num">涨跌%</th><th class="num">净额(万)</th>
+          <th class="hide-sm">成分</th><th class="hide-sm">备注</th><th>上榜原因</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="code">300006.SZ</td>
+          <td class="name">莱美药业</td>
+          <td class="num up">20.05</td>
+          <td class="num up">18,126</td>
+          <td class="mixcell hide-sm">构36 游19 北45</td>
+          <td class="mixcell hide-sm">—</td>
+          <td class="reason">日涨幅达到15%的前5只证券</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sector">
+    <h3 class="up">超买板块分布</h3>
+    <ul>
+      <li>纺织(1只)：华升股份</li>
+      <li>软件服务(1只)：荣联科技</li>
+      <li>路桥(1只)：龙江交通</li>
+      <li>化学制药(1只)：莱美药业</li>
+      <li>家用电器(1只)：九阳股份</li>
+    </ul>
+    <h3 class="down" style="margin-top:14px;">超卖板块分布</h3>
+    <ul>
+      <li>软件服务(1只)：华是科技</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <b>口径</b>：成分=买五/卖五席位分类占比（构=机构专用，游=营业部游资，北=沪深股通）；超买按买方成分、超卖按卖方成分判主导；游资=非机构非北向营业部席位。
+    <br>上榜原因一列按原文照录，个别条目在源数据中即为截断文本，未作补全。
+  </div>
+
+</div>
+</body>
+</html>

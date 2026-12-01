@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>龙虎榜信号 · 20261030</title>
+<style>
+  :root {
+    --red: #d93025;
+    --green: #0f813f;
+    --ink: #1f2328;
+    --muted: #6a737d;
+    --line: #e4e7eb;
+    --bg: #f6f8fa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 40px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .meta { color: var(--muted); font-size: 13px; margin: 0 0 2px; }
+  .rule { color: var(--muted); font-size: 12.5px; margin: 0 0 18px; }
+  section {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; white-space: nowrap; background: #fafbfc; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.code { font-family: "SF Mono", Consolas, Menlo, monospace; font-size: 12.5px; white-space: nowrap; }
+  .up { color: var(--red); font-weight: 600; }
+  .down { color: var(--green); font-weight: 600; }
+  .mix { white-space: nowrap; color: #444; }
+  .reason { color: var(--muted); }
+  .board-list { margin: 0; padding-left: 18px; }
+  .board-list li { margin: 2px 0; }
+  .cols { display: flex; flex-wrap: wrap; gap: 14px; }
+  .cols > div { flex: 1 1 320px; }
+  .cols h3 { font-size: 13.5px; margin: 0 0 6px; }
+  .footnote {
+    color: var(--muted); font-size: 12px; background: #fff;
+    border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px;
+  }
+  @media print { body { background: #fff; padding: 0; } section, .footnote { border: 1px solid #ccc; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🐉 龙虎榜信号 · 20261030</h1>
+  <p class="meta">上榜 75 只（剔除 8）｜超买 6 · 超卖 4｜已排除严重异常榜 1 只</p>
+  <p class="rule">规则：净买≥买额40%（净额≥2亿放宽30%），净额下限1亿</p>
+
+  <section>
+    <h2>🔴 机构抢筹（超买·机构席位买入占比达标）：1 只</h2>
+    <table>
+      <thead>
+        <tr><th>代码</th><th>名称</th><th class="num">涨跌%</th><th class="num">净额(万)</th><th>成分</th><th>备注</th><th>上榜原因</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="code">301520.SZ</td><td>万邦医药</td><td class="num up">20.00</td><td class="num up">15,600</td><td class="mix">构43 游57 北0</td><td></td><td class="reason">日换手率达到30%的前5只证券</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>🔴 游资打板（超买·营业部资金主导）：3 只</h2>
+    <table>
+      <thead>
+        <tr><th>代码</th><th>名称</th><th class="num">涨跌%</th><th class="num">净额(万)</th><th>成分</th><th>备注</th><th>上榜原因</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="code">600721.SH</td><td>百花医药</td><td class="num up">9.96</td><td class="num up">15,624</td><td class="mix">构0 游100 北0</td><td></td><td class="reason">有价格涨跌幅限制的日换手率达到2</td></tr>
+        <tr><td class="code">002432.SZ</td><td>九安医疗</td><td class="num up">9.99</td><td class="num up">13,309</td><td class="mix">构0 游77 北23</td><td></td><td class="reason">日涨幅偏离值达到7%的前5只证券</td></tr>
+        <tr><td class="code">603186.SH</td><td>华正新材</td><td class="num down">-0.05</td><td class="num up">21,430</td><td class="mix">构0 游70 北30</td><td></td><td class="reason">有价格涨跌幅限制的日价格振幅达到</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>🟢 游资撤退（超卖·营业部资金出逃）：1 只</h2>
+    <table>
+      <thead>
+        <tr><th>代码</th><th>名称</th><th class="num">涨跌%</th><th class="num">净额(万)</th><th>成分</th><th>备注</th><th>上榜原因</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="code">688137.SH</td><td>近岸蛋白</td><td class="num up">16.45</td><td class="num down">-12,512</td><td class="mix">构0 游100 北0</td><td></td><td class="reason">有价格涨跌幅限制的日收盘价格涨幅</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>🟢 共振出货（超卖·机构+游资同卖）：2 只</h2>
+    <table>
+      <thead>
+        <tr><th>代码</th><th>名称</th><th class="num">涨跌%</th><th class="num">净额(万)</th><th>成分</th><th>备注</th><th>上榜原因</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="code">301626.SZ</td><td>苏州天脉</td><td class="num down">-15.06</td><td class="num down">-10,227</td><td class="mix">构32 游43 北25</td><td></td><td class="reason">日跌幅达到15%的前5只证券</td></tr>
+        <tr><td class="code">000530.SZ</td><td>冰山冷热</td><td class="num down">-3.77</td><td class="num down">-12,072</td><td class="mix">构27 游73 北0</td><td></td><td class="reason">日换手率达到20%的前5只证券</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>🔴 北向买入（超买·沪深股通席位主导）：1 只</h2>
+    <table>
+      <thead>
+        <tr><th>代码</th><th>名称</th><th class="num">涨跌%</th><th class="num">净额(万)</th><th>成分</th><th>备注</th><th>上榜原因</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="code">000568.SZ</td><td>泸州老窖</td><td class="num up">10.01</td><td class="num up">46,096</td><td class="mix">构48 游0 北52</td><td></td><td class="reason">日涨幅偏离值达到7%的前5只证券</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>🔴 其他超买（成分分散）：1 只</h2>
+    <table>
+      <thead>
+        <tr><th>代码</th><th>名称</th><th class="num">涨跌%</th><th class="num">净额(万)</th><th>成分</th><th>备注</th><th>上榜原因</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="code">002747.SZ</td><td>埃斯顿</td><td class="num up">2.96</td><td class="num up">43,345</td><td class="mix">构12 游42 北46</td><td></td><td class="reason">日振幅值达到15%的前5只证券</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>🟢 其他超卖（成分分散）：1 只</h2>
+    <table>
+      <thead>
+        <tr><th>代码</th><th>名称</th><th class="num">涨跌%</th><th class="num">净额(万)</th><th>成分</th><th>备注</th><th>上榜原因</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="code">002555.SZ</td><td>三七互娱</td><td class="num down">-10.01</td><td class="num down">-16,733</td><td class="mix">构29 游39 北32</td><td></td><td class="reason">日跌幅偏离值达到7%的前5只证券</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="cols">
+      <div>
+        <h3>-- 超买板块分布 --</h3>
+        <ul class="board-list">
+          <li>生物制药(2只)：万邦医药、百花医药</li>
+          <li>机械基件(1只)：埃斯顿</li>
+          <li>白酒(1只)：泸州老窖</li>
+          <li>医疗保健(1只)：九安医疗</li>
+          <li>元器件(1只)：华正新材</li>
+        </ul>
+      </div>
+      <div>
+        <h3>-- 超卖板块分布 --</h3>
+        <ul class="board-list">
+          <li>互联网(1只)：三七互娱</li>
+          <li>生物制药(1只)：近岸蛋白</li>
+          <li>元器件(1只)：苏州天脉</li>
+          <li>机械基件(1只)：冰山冷热</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="footnote">口径：成分=买五/卖五席位分类占比（构=机构专用，游=营业部游资，北=沪深股通）；超买按买方成分、超卖按卖方成分判主导；游资=非机构非北向营业部席位</div>
+</div>
+</body>
+</html>
