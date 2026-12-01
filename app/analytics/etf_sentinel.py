@@ -34,12 +34,14 @@ def _share(con, code, date):
         return None, "份额基线积累中（第 0 天）", None
     rows = con.execute("SELECT trade_date, shares FROM etf_share_daily WHERE ts_code=? AND trade_date<=? AND shares IS NOT NULL ORDER BY trade_date DESC LIMIT 2", (code, date)).fetchall()
     n = con.execute("SELECT COUNT(*) FROM etf_share_daily WHERE ts_code=? AND trade_date<=? AND shares IS NOT NULL", (code, date)).fetchone()[0]
-    if len(rows) < 2 or rows[0][0] != date or rows[1][1] <= 0:
+    if len(rows) < 2 or rows[1][1] <= 0:
         return None, f"份额基线积累中（第 {n} 天）", (rows[0][1] / 1e8 if rows and rows[0][1] else None)
     change = rows[0][1] / rows[1][1] - 1
-    text = f"{change:+.2%}"
+    # 份额数据是 T 日盘后/次日披露，最新一条可能早于行情日；标注实际截止日，避免误读成当日
+    asof = "" if rows[0][0] == date else f"（截至 {rows[0][0][4:6]}-{rows[0][0][6:]}）"
+    text = f"{change:+.2%}{asof}"
     if abs(change) >= SHARE_CHANGE_THRESHOLD:
-        text = f"份额异动 {change:+.2%}（一级申购/赎回嫌疑）"
+        text = f"份额异动 {change:+.2%}（一级申购/赎回嫌疑）{asof}"
     return change, text, rows[0][1] / 1e8
 
 
