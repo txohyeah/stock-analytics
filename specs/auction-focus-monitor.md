@@ -4,7 +4,7 @@
 - **作者**:韩立,2026-11-03;codex 参与 Sol 档评审
 - **存放**:stock-analytics/specs/auction-focus-monitor.md
 - **修订记录**:v0.1 初稿 → v0.2 按 codex 评审修订(时序双死线、金额质量硬门槛、run_id 版本化、龙虎榜同步状态、竞价涨停精确判定、推送状态机、验收边界扩充) → 2026-11-04 归档不建
-- **关联**:specs/money-flow-indicators.md(回马枪"竞价确认"搁置项)、板块强度三级管线(digest/procedure/board-strength-three-tier-pipeline.md)
+- **关联**:specs/money-flow-indicators.md（已废弃·2026-12-01 清理，随竞价战法一并删除，仅存 git 历史）、板块强度三级管线(digest/procedure/board-strength-three-tier-pipeline.md)
 
 ## 0. TL;DR
 
