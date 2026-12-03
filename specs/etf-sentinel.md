@@ -9,7 +9,7 @@
 - 11 只 ETF 白名单（ts_code → 简称）：
   - 核心家族 FAMILY_CORE（国家队评级对象）：510300.SH 华泰柏瑞300 / 510330.SH 华夏300 / 510310.SH 易方达300 / 159919.SZ 嘉实300 / 510050.SH 华夏上证50
   - 观察池 FAMILY_WATCH（只报放量、不评国家队）：510500.SH 南方500 / 159915.SZ 易方达创业板 / 588000.SH 华夏科创50 / 588080.SH 易方达科创50 / 159338.SZ 国泰A500 / 563360.SH 华泰柏瑞A500
-- akshare 1.19.1 已在 venv；`ak.fund_etf_spot_em()` 无参调用，返回全市场场内基金快照，列含 `代码`/`最新价`/`IOPV实时估值`/`最新份额`/`流通市值`/`总市值`（「最新份额」单位=份；无历史参数，只做当日快照）。
+- 2026-12-03 起改用腾讯 `qt.gtimg.cn` 批量行情（字段 72/73/76 为 T-1 总份额）；原 `akshare.fund_etf_spot_em()` 因东财 push2 远端断连已弃用。腾讯无独立份额日期，按上一交易日归档，并用同份额日 `fund_daily.close` 校正收盘价。
 - 真实验收锚点（量级核对 ±5%）：
   - 20261015：510310.SH 成交额 ≈194 亿（20 日均值的 ~25 倍），上证 -1.59% → 必须判"疑似托底"
   - 20261016：510300.SH ≈161 亿（≈120 日 P99），上证 +0.24% → 报"异常放量"
@@ -31,8 +31,8 @@
 
 - 新表（脚本内 `CREATE TABLE IF NOT EXISTS`，**不进 registry**）：
   `etf_share_daily(ts_code TEXT, trade_date TEXT, shares REAL, close REAL, captured_at TEXT, PRIMARY KEY(ts_code,trade_date))`
-- 逻辑：`ak.fund_etf_spot_em()` 拉全市场 → 过滤 11 只白名单 → trade_date 用"今天"（仅交易日运行；调用方保证，脚本自己也用 app.sync.base.is_trade_day_today 守一道）→ 幂等 upsert（同键 COALESCE，captured_at 更新为最新）。
-- 设计成可被 import 的函数 `snapshot_today(con, date=None) -> dict`（返回 {ts_code: shares}），`__main__` 入口打印一行 JSON 摘要（成功 N 只 / 失败清单）。akshare 失败时 exit 2、不写任何行。
+- 逻辑：腾讯 `qt.gtimg.cn` 一次批量取 11 只 → 过滤白名单 → trade_date 用"上一交易日"（腾讯字段是 T-1 总份额；仅交易日运行，脚本用 trade_cal / is_trade_day_today 守一道）→ 幂等 upsert（同键 COALESCE，captured_at 更新为最新；close 取同份额日的 fund_daily 收盘，缺价写 NULL）。
+- 设计成可被 import 的函数 `snapshot_today(con, date=None) -> dict | None`（返回 {ts_code: shares}；非交易日返回 None），`__main__` 入口打印一行 JSON 摘要（成功 N 只 / 失败清单）。腾讯部分代码无份额时仍写有效行并 exit 2；全部失败不写行；非交易日 skipped。
 
 ### 3. 信号核心 + CLI（app/analytics/etf_sentinel.py + cli.py 子命令 etf-sentinel）
 
@@ -52,7 +52,7 @@
   - flat+任意 abnormal → 仅"异常放量"
   - 全无 → **平静**
 - WATCH 池 abnormal 的一律只出一行提示，不参与国家队评级。
-- 份额增量：etf_share_daily 若有前一日与当日，`share_chg=(今-昨)/昨`，绝对值 ≥1% 标注"份额异动 ±X%（一级申购/赎回嫌疑）"；基线不足时输出"份额基线积累中（第 N 天）"。
+- 份额增量：etf_share_daily 取 `trade_date <= 报告日` 的最近两次有效快照，`share_chg=(今-昨)/昨`，文本标明"截至 YYYYMMDD（较 YYYYMMDD）"；绝对值 ≥1% 标注"份额异动 ±X%（一级申购/赎回嫌疑）"；基线不足时输出"份额基线积累中（第 N 天）"。
 - 输出：markdown 段落（写入 --output，默认 /tmp/etf_sentinel_<date>.md）+ stdout 一行 JSON `{ok, date, rating, abnormal_codes, md_path}`。markdown 结构：标题行 `🛡️ 国家队 ETF 监控 <YYYYMMDD>｜<评级>` → 核心家族表格（代码/简称/成交额亿/20日倍数/P90 标记/份额变化）→ 观察池异常行 → 结论行（评级+依据：哪几只、几倍、上证 ±X%）→ 脚注一行固定口径："放量≠实锤：场内成交为双边口径，份额与官方公告为更确凿证据"。
 
 ### 4. 复盘集成（scripts/market_review_html.py）
@@ -64,7 +64,7 @@
 
 1. 只改上述 4 处 + specs/etf-sentinel.md（把本任务书整理成 spec 文档落档）。
 2. 绝不打印/回显 .env 或 token；git 不 commit/push；不动库中既有表；sqlite 写串行。
-3. tushare/akshare 外呼只做只读冒烟（如 fund_daily 拉单只 1 天验证连通），**历史回补与全量 sync 由人审核后执行**。
+3. tushare/腾讯外呼只做只读冒烟（如 fund_daily 拉单只 1 天验证连通），**历史回补与全量 sync 由人审核后执行**。
 4. 代码风格对齐项目现状（中文注释、模块顶部常量、失败 fail-soft + 明确错误信息）。
 
 ## 自检清单（写完逐项跑，输出结果）

@@ -29,17 +29,23 @@ def _missing(message, reason):
 
 
 def _share(con, code, date):
-    # 返回 (日变化率, 展示文本, 份额绝对值亿份)；绝对值供下游趋势图使用
+    # 返回 (两次快照间变化率, 展示文本, 份额绝对值亿份)。
+    # 缺采时可能跨多个交易日，文本标明比较区间。
     if not _table_exists(con, "etf_share_daily"):
         return None, "份额基线积累中（第 0 天）", None
-    rows = con.execute("SELECT trade_date, shares FROM etf_share_daily WHERE ts_code=? AND trade_date<=? AND shares IS NOT NULL ORDER BY trade_date DESC LIMIT 2", (code, date)).fetchall()
-    n = con.execute("SELECT COUNT(*) FROM etf_share_daily WHERE ts_code=? AND trade_date<=? AND shares IS NOT NULL", (code, date)).fetchone()[0]
-    if len(rows) < 2 or rows[0][0] != date or rows[1][1] <= 0:
-        return None, f"份额基线积累中（第 {n} 天）", (rows[0][1] / 1e8 if rows and rows[0][1] else None)
+    rows = con.execute(
+        "SELECT trade_date, shares FROM etf_share_daily WHERE ts_code=? AND trade_date<=? "
+        "AND shares>0 ORDER BY trade_date DESC LIMIT 2", (code, date)
+    ).fetchall()
+    if len(rows) < 2:
+        asof = f"截至 {rows[0][0]} " if rows and rows[0][0] != date else ""
+        return None, f"{asof}份额基线积累中（第 {len(rows)} 天）", (rows[0][1] / 1e8 if rows else None)
+    share_date = rows[0][0]
     change = rows[0][1] / rows[1][1] - 1
-    text = f"{change:+.2%}"
+    asof = f"截至 {share_date}（较 {rows[1][0]}） "
+    text = f"{asof}{change:+.2%}"
     if abs(change) >= SHARE_CHANGE_THRESHOLD:
-        text = f"份额异动 {change:+.2%}（一级申购/赎回嫌疑）"
+        text = f"{asof}份额异动 {change:+.2%}（一级申购/赎回嫌疑）"
     return change, text, rows[0][1] / 1e8
 
 
