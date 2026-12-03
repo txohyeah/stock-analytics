@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""当日 ETF 份额快照；仅交易日调用，行情全部解析完成后串行写入。"""
+"""ETF 上一交易日份额快照，解析腾讯响应后串行写入。
+
+腾讯行情 qt.gtimg.cn 未提供独立的份额日期，按现场核对口径归入上一交易日。
+"""
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import datetime
 import json
 import math
 from pathlib import Path
 import sqlite3
 import sys
+
+import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -44,77 +49,86 @@ def _number(value):
         return None
 
 
-def _tushare_rows(con, date):
-    """tushare fund_share 为主源：份额按实际披露日入库（可能为 T-1），单位万份→份。
+def _quote_symbol(code: str) -> str:
+    prefix = "sh" if code.endswith(".SH") else "sz"
+    return f"{prefix}{code.split('.')[0]}"
 
-    2026-12-01 改：akshare 全市场快照的「最新份额」实测滞后 3 个交易日
-    （11-27 抓到的值与 tushare 11-24 完全一致），旧实现按抓取日入库会错标日期；
-    且东财接口本机不可达。tushare 逐只查询准确且 15 只 15 次请求即可。
-    """
-    client = TushareClient(get_settings())
-    start = (datetime.strptime(date, "%Y%m%d") - timedelta(days=10)).strftime("%Y%m%d")
-    rows = []
-    for code in ETF_SENTINEL_CODES:
-        try:
-            frame = client.query('fund_share', ts_code=code, start_date=start, end_date=date)
-        except Exception:
+
+def _fetch_tencent_quotes(codes) -> dict:
+    """返回 {ts_code: shares}；一次请求取回白名单全部代码。"""
+    symbols = ",".join(_quote_symbol(code) for code in codes)
+    response = requests.get(
+        f"https://qt.gtimg.cn/q={symbols}",
+        timeout=20,
+        headers={
+            "User-Agent": "Mozilla/5.0",
+            "Referer": "https://finance.qq.com/",
+        },
+    )
+    response.raise_for_status()
+    text = response.content.decode("gbk", errors="replace")
+    quotes = {}
+    for line in text.splitlines():
+        line = line.strip()
+        if not line.startswith("v_") or '="' not in line:
             continue
-        if frame is None or frame.empty:
+        body = line.split('="', 1)[1].rsplit('"', 1)[0]
+        fields = body.split("~")
+        # 现场样本的 72/73/76 均为总份额，按顺序取有效值。
+        if len(fields) < 77 or not fields[2].strip():
             continue
-        r = frame.sort_values('trade_date').iloc[-1]
-        trade_date = str(r['trade_date'])
-        fd_share = _number(r['fd_share'])
-        if not trade_date or fd_share is None or fd_share <= 0:
+        suffix = ".SH" if line.startswith("v_sh") else ".SZ"
+        ts_code = f"{fields[2].strip()}{suffix}"
+        if ts_code not in codes:
             continue
-        close = con.execute("SELECT close FROM fund_daily WHERE ts_code=? AND trade_date=?",
-                            (code, trade_date)).fetchone()
-        rows.append((code, trade_date, fd_share * 1e4, close[0] if close else None,
-                     'tushare:fund_share'))
-    return rows
+        for index in (72, 73, 76):
+            shares = _number(fields[index])
+            if shares is not None and shares > 0:
+                quotes[ts_code] = shares
+                break
+    return quotes
 
 
-def _akshare_rows(date):
-    """兜底：全市场快照（无历史参数，按抓取日入库，份额字段可能滞后）。"""
-    import akshare as ak
-
-    frame = ak.fund_etf_spot_em()
-    required = {'代码', '最新份额', '最新价'}
-    if not required.issubset(frame.columns):
-        raise ValueError('快照字段不完整')
-    by_symbol = {c.split('.')[0]: c for c in ETF_SENTINEL_CODES}
-    rows = []
-    now = datetime.now().isoformat(timespec='seconds')
-    for _, r in frame.iterrows():
-        code = by_symbol.get(str(r['代码']).strip().zfill(6))
-        shares = _number(r['最新份额'])
-        if code and shares is not None and shares > 0:
-            rows.append((code, date, shares, _number(r['最新价']), 'akshare:spot'))
-    return rows
-
-
-def snapshot_today(con, date=None) -> dict:
-    """返回已采集 {ts_code: shares}；拒绝历史日期，防止当日快照写成历史。"""
+def snapshot_today(con, date=None) -> dict | None:
+    """按上一交易日归档腾讯 ETF 份额，非交易日返回 None。"""
     today = today_yyyymmdd()
-    date = date or today
-    if date != today:
-        raise ValueError("份额快照只支持今天，不能回补历史日期")
-    settings = get_settings()
-    if is_trade_day_today(_CalendarStore(con), _CalendarClient(settings), settings) is not True:
-        return {}
-
-    # 外呼失败或格式错误时尚未建表/写行；异常信息不回显第三方响应。
+    if date and date != today:
+        raise ValueError("份额快照只支持今天运行，不能回补历史日期")
+    calendar = con.execute(
+        "SELECT MAX(is_open) FROM trade_cal WHERE cal_date=?", (today,)
+    ).fetchone()[0]
+    if calendar is None:
+        settings = get_settings()
+        calendar = is_trade_day_today(_CalendarStore(con), _CalendarClient(settings), settings)
+        if calendar is None:
+            raise RuntimeError("无法确定今日是否为交易日")
+    if not calendar:
+        return None
+    share_date = con.execute(
+        "SELECT MAX(cal_date) FROM trade_cal WHERE cal_date<? AND is_open=1", (today,)
+    ).fetchone()[0]
+    if not share_date:
+        raise RuntimeError("交易日历缺少上一交易日")
+    quotes = _fetch_tencent_quotes(ETF_SENTINEL_CODES)
+    if not quotes:
+        raise RuntimeError("腾讯 ETF 快照失败或无有效数据")
+    prices = {}
+    if con.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='fund_daily'"
+    ).fetchone():
+        prices = dict(con.execute(
+            "SELECT ts_code, close FROM fund_daily WHERE trade_date=?", (share_date,)
+        ))
     rows = []
-    try:
-        rows = _tushare_rows(con, date)
-    except Exception:
-        rows = []
-    if not rows:
-        try:
-            rows = _akshare_rows(date)
-        except Exception:
-            raise RuntimeError('ETF 份额快照失败或无有效数据') from None
-    if not rows:
-        raise RuntimeError('ETF 份额快照失败或无有效数据')
+    captured_at = f"tencent:qt:{datetime.now().isoformat(timespec='seconds')}"
+    for code in ETF_SENTINEL_CODES:
+        shares = quotes.get(code)
+        if shares is None:
+            continue
+        close = _number(prices.get(code))
+        if close is not None and close <= 0:
+            close = None
+        rows.append((code, share_date, shares, close, captured_at))
     with con:
         con.execute('''CREATE TABLE IF NOT EXISTS etf_share_daily(
             ts_code TEXT, trade_date TEXT, shares REAL, close REAL, captured_at TEXT,
@@ -122,7 +136,7 @@ def snapshot_today(con, date=None) -> dict:
         con.executemany('''INSERT INTO etf_share_daily VALUES(?,?,?,?,?)
             ON CONFLICT(ts_code,trade_date) DO UPDATE SET
             shares=COALESCE(excluded.shares,etf_share_daily.shares),
-            close=COALESCE(excluded.close,etf_share_daily.close),
+            close=excluded.close,
             captured_at=excluded.captured_at''', rows)
     return {r[0]: r[2] for r in rows}
 
@@ -131,7 +145,15 @@ def main():
     try:
         with sqlite3.connect(get_settings().db_sqlite_path) as con:
             result = snapshot_today(con)
-        print(json.dumps(dict(ok=True, success=len(result), failed=[c for c in ETF_SENTINEL_CODES if c not in result]), ensure_ascii=False))
+        if result is None:
+            print(json.dumps(dict(ok=True, skipped=True, success=0, failed=[]), ensure_ascii=False))
+            return 0
+        failed = [c for c in ETF_SENTINEL_CODES if c not in result]
+        if failed:
+            # 防 2026-12-03 类事故：部分代码无份额时不能报 success 吞掉缺口。
+            print(json.dumps(dict(ok=False, success=len(result), failed=failed, error='部分代码无份额'), ensure_ascii=False))
+            return 2
+        print(json.dumps(dict(ok=True, success=len(result), failed=[]), ensure_ascii=False))
         return 0
     except Exception:
         print(json.dumps(dict(ok=False, success=0, failed=list(ETF_SENTINEL_CODES), error='ETF 份额快照失败'), ensure_ascii=False))
