@@ -45,7 +45,7 @@ from scripts.market_lines import lines_section, render_lines_chart  # noqa: E402
 
 OUT_DIR = ROOT / "reports"
 
-CHART_JS_PATH = Path('/root/.qwenpaw/workspaces/default/projects/paper-sim/dist/assets/chart.js')
+CHART_JS_PATH = Path(os.environ.get('REVIEW_CHART_JS', '/root/.qwenpaw/workspaces/default/projects/paper-sim/dist/assets/chart.js'))
 
 
 def _chart_js() -> str:

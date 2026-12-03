@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime
@@ -24,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-CF_D1 = Path("/root/.qwenpaw/workspaces/default/projects/stocks-site/scripts/cf_d1.py")
+CF_D1 = Path(os.environ.get("CF_D1", "/root/.qwenpaw/workspaces/default/projects/stocks-site/scripts/cf_d1.py"))
 SQL = "SELECT code, name, category, subtype, added_at FROM stocks ORDER BY code"
 TXT_PATH = DATA / "watchlist_site.txt"
 CSV_PATH = DATA / "watchlist_site.csv"
