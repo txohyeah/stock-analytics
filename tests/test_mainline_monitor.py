@@ -1,4 +1,5 @@
-"""Synthetic state transitions and prefix invariance, without market fixtures."""
+"""Synthetic state transitions and frozen replay against an optional market fixture."""
+from contextlib import closing
 import importlib.util
 from pathlib import Path
 import unittest
@@ -143,13 +144,23 @@ class MainlineTest(unittest.TestCase):
     def test_frozen_ordered_signals(self):
         import json
         import sqlite3
+        fixture = m.DB.resolve()
+        if not fixture.exists() or fixture.stat().st_size == 0:
+            self.skipTest("缺少冻结回放 fixture：board_strength.db 不存在或为 0 字节")
+        with closing(sqlite3.connect(fixture.as_uri() + "?mode=ro", uri=True)) as con:
+            has_table = con.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='board_strength'"
+            ).fetchone()
+            self.assertIsNotNone(
+                has_table, "冻结回放 fixture 非空，但 board_strength.db 缺少 board_strength 表"
+            )
+            actual, _ = m.replay(m.load_days(con))
+
         reference_spec = importlib.util.spec_from_file_location(
             'mainline_reference', str(Path(__file__).with_name('mainline_reference_impl.py')))
         reference = importlib.util.module_from_spec(reference_spec)
         reference_spec.loader.exec_module(reference)
         reference.BS = str(m.DB)
-        with sqlite3.connect(str(m.DB)) as con:
-            actual, _ = m.replay(m.load_days(con))
         self.assertEqual(m.EVENTS, reference.EVENT)
         self.assertEqual(actual, reference.run_reference())
         with open(str(m.DB.with_name('mainline_signals_reference.json')), encoding='utf-8') as f:
