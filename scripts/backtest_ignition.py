@@ -41,7 +41,9 @@ from tech_indicators.ignition import (  # noqa: E402
     ignition_signal_series,
 )
 
-DB = ROOT / "data" / "stock.db"
+from scripts.runtime_paths import stock_db_path  # noqa: E402
+
+DB = stock_db_path()
 
 # 库侧英文原因 → 交易明细中文列名（口径与历史 CSV 保持一致）
 REASON_ZH = {"stop_loss": "止损", "trailing_take_profit": "移动止盈",

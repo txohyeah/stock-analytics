@@ -14,16 +14,21 @@
 用法：cd /home/application/stock-analytics && ./venv/bin/python scripts/paper_sim_ledger.py
 """
 import sqlite3
+import sys
+from pathlib import Path
 from datetime import date
 
 import pandas as pd
 
-ROOT = "/home/application/stock-analytics"
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.runtime_paths import data_path, stock_db_path  # noqa: E402
 TODAY = date.today().strftime("%Y%m%d")
 
 
 def main() -> None:
-    con = sqlite3.connect(f"{ROOT}/data/paper_sim.db")
+    con = sqlite3.connect(data_path("paper_sim.db"))
     tr = pd.read_sql_query(
         "SELECT t.ts_code, t.ret, t.days, t.reason, t.strategy, s.signal_date "
         "FROM trades t JOIN signal_pool s ON s.id=t.signal_id", con)
@@ -42,7 +47,7 @@ def main() -> None:
           f"{tr.ret.mean() * 100:>+9.2f}%{tr.ret.median() * 100:>+9.2f}%{tr.days.mean():>10.1f}")
     print("出场原因：" + tr.reason.value_counts().to_string().replace("\n", "、"))
 
-    scon = sqlite3.connect(f"{ROOT}/data/stock.db")
+    scon = sqlite3.connect(stock_db_path())
     px = pd.read_sql_query(
         f"SELECT d.ts_code, d.close*a.adj_factor AS px_adj FROM daily d "
         f"JOIN adj_factor a ON a.ts_code=d.ts_code AND a.trade_date=d.trade_date "

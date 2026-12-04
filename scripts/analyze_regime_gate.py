@@ -16,8 +16,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "data" / "stock.db"
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.runtime_paths import data_path, stock_db_path  # noqa: E402
+
+DB = stock_db_path()
 
 
 def block(g: pd.DataFrame, label: str) -> None:
@@ -31,7 +35,7 @@ def block(g: pd.DataFrame, label: str) -> None:
 
 
 def main() -> int:
-    path = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "data/regime_cohort_2022_2026.csv")
+    path = sys.argv[1] if len(sys.argv) > 1 else str(data_path("regime_cohort_2022_2026.csv"))
     t = pd.read_csv(path, dtype={"ts_code": str, "signal_date": str})
     t = t[t.exited].copy()             # 只保留正常出场；60 根截断的不参与
     con = __import__("sqlite3").connect(DB)

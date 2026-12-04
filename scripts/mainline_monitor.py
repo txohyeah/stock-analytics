@@ -28,8 +28,14 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sqlite3
+import sys
 
-DB = Path(__file__).resolve().parents[1] / 'data/board_strength.db'
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.runtime_paths import board_db_path  # noqa: E402
+
+DB = board_db_path()
 EVENTS = set('三季报增长 一季报增长 中报增长 年报增长 并购重组 股权转让 实控人变更 次新股 高送转 ST板块 破净股 低价股 送转填权 年报预增 业绩增长 再融资 举牌 可转债'.split())
 SCHEMA = '''CREATE TABLE IF NOT EXISTS mainline_state(
  date TEXT, board TEXT, role TEXT, signal_kind TEXT,

@@ -18,6 +18,7 @@ import argparse
 import json
 import re
 import sqlite3
+import sys
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -26,9 +27,14 @@ from pathlib import Path
 
 import requests
 
-ROOT = Path(__file__).resolve().parent.parent
-DB = ROOT / 'data' / 'board_strength.db'
-STOCK_DB = ROOT / 'data' / 'stock.db'
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.runtime_paths import board_db_path, stock_db_path  # noqa: E402
+
+DB = board_db_path()
+STOCK_DB = stock_db_path()
+
 
 UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 '
       '(KHTML, like Gecko) Version/17.0 Safari/605.1.15')

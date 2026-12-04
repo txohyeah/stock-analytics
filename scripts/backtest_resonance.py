@@ -32,6 +32,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from tech_indicators.ignition import (  # noqa: E402
     ignition_signal_series,
@@ -40,7 +41,9 @@ from tech_indicators.ignition import (  # noqa: E402
 from backtest_ignition import load_stock  # noqa: E402
 from backtest_duanxian_volume import cached_make_pool, volume_signals  # noqa: E402
 
-DB = ROOT / "data" / "stock.db"
+from scripts.runtime_paths import stock_db_path  # noqa: E402
+
+DB = stock_db_path()
 PREHEAT_START = "20170101"
 FEE = 0.001
 STAMP = 0.0005

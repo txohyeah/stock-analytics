@@ -26,9 +26,10 @@ from app.db import get_store
 from app.sync import nbs
 from app.sync.base import SyncContext
 from app.sync.registry import DATASETS
+from scripts.runtime_paths import data_path  # noqa: E402
 
 SEARCH_URL = "https://api.so-gov.cn/query/s"
-MANIFEST = ROOT / "data" / "nbs_backfill_manifest.json"
+MANIFEST = data_path("nbs_backfill_manifest.json")
 STRATEGIES = {
     "cn_realestate": nbs.sync_nbs_realestate,
     "cn_house_price": nbs.sync_nbs_house_price,

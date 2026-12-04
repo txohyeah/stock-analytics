@@ -21,8 +21,12 @@ from pathlib import Path
 
 import requests
 
-ROOT = Path(__file__).resolve().parent.parent
-ANCHORS = ROOT / 'data' / 'lankai_anchors.json'
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.runtime_paths import data_path  # noqa: E402
+
+ANCHORS = data_path("lankai_anchors.json")
 UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 '
       '(KHTML, like Gecko) Version/17.0 Safari/605.1.15')
 HDR = {'User-Agent': UA,

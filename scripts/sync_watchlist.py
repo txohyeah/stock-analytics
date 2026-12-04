@@ -23,8 +23,10 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.runtime_paths import DATA_DIR as DATA  # noqa: E402
 CF_D1 = Path(os.environ.get("CF_D1", "/root/.qwenpaw/workspaces/default/projects/stocks-site/scripts/cf_d1.py"))
 SQL = "SELECT code, name, category, subtype, added_at FROM stocks ORDER BY code"
 TXT_PATH = DATA / "watchlist_site.txt"

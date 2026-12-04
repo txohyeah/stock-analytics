@@ -31,7 +31,9 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 
 from market_lines import _COLS, _macd_series, _tmap, line_value  # noqa: E402
 
-DB = ROOT / 'data' / 'stock.db'
+from scripts.runtime_paths import stock_db_path  # noqa: E402
+
+DB = stock_db_path()
 TS_CODE = '000001.SH'
 NAME = '上证指数'
 WINDOW = 125

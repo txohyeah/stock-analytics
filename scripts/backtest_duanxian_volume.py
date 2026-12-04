@@ -35,15 +35,18 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from tech_indicators.indicators import compute_golden_bull_lines  # noqa: E402
 from backtest_ignition import load_stock, make_pool  # noqa: E402
 
-DB = ROOT / "data" / "stock.db"
+from scripts.runtime_paths import data_path, stock_db_path  # noqa: E402
+
+DB = stock_db_path()
 PREHEAT_START = "20170101"   # daily 最早 2017-01-03，够 OBV MA100 / 量托 40 日窗口预热
 FEE = 0.001
 STAMP = 0.0005
-POOL_CACHE = ROOT / "data" / "pool_cache"
+POOL_CACHE = data_path("pool_cache")
 
 
 def cached_make_pool(con, year: int, size: int, min_mv: float, max_mv: float) -> list[str]:

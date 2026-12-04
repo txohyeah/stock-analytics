@@ -16,19 +16,23 @@
 
 用法：cd /home/application/stock-analytics && ./venv/bin/python scripts/paper_sim_rank_check.py
 """
-import glob
 import sqlite3
+import sys
+from pathlib import Path
 from datetime import date
 
 import pandas as pd
 
-ROOT = "/home/application/stock-analytics"
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.runtime_paths import data_path, stock_db_path  # noqa: E402
 TODAY = date.today().strftime("%Y%m%d")   # 浮盈快照基准日；库内无当日行情时自动回退
 
 
 def load_sig() -> pd.DataFrame:
     sigs = []
-    for f in sorted(glob.glob(f"{ROOT}/data/signals/ignition_*.csv")):
+    for f in sorted(data_path("signals").glob("ignition_*.csv")):
         d = pd.read_csv(f, dtype={"代码": str, "信号日": str})
         sigs.append(d[["代码", "信号日", "距60日低点%", "量托确认", "OBV金叉确认"]])
     sig = pd.concat(sigs).drop_duplicates(subset=["代码", "信号日"])
@@ -46,7 +50,7 @@ def show(g: pd.DataFrame, label: str) -> None:
 
 def main() -> None:
     sig = load_sig()
-    con = sqlite3.connect(f"{ROOT}/data/paper_sim.db")
+    con = sqlite3.connect(data_path("paper_sim.db"))
     tr = pd.read_sql_query(
         "SELECT t.ts_code, t.name, t.ret, t.pnl, t.days, t.reason, s.signal_date "
         "FROM trades t JOIN signal_pool s ON s.id=t.signal_id WHERE t.strategy='ignition'", con)
@@ -68,7 +72,7 @@ def main() -> None:
         "SELECT id, ts_code, signal_date, entry_price_adj, shares FROM signal_pool "
         "WHERE status='opened' AND strategy='ignition'", con)
     con.close()
-    scon = sqlite3.connect(f"{ROOT}/data/stock.db")
+    scon = sqlite3.connect(stock_db_path())
     px = pd.read_sql_query(
         f"SELECT d.ts_code, d.close*a.adj_factor AS px_adj FROM daily d "
         f"JOIN adj_factor a ON a.ts_code=d.ts_code AND a.trade_date=d.trade_date "

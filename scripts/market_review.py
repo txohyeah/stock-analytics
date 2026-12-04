@@ -32,7 +32,9 @@ sys.path.insert(0, str(ROOT))
 from scripts.market_state import connect, update  # noqa: E402
 from scripts.market_lines import lines_section  # noqa: E402
 
-DB = ROOT / "data" / "stock.db"
+from scripts.runtime_paths import stock_db_path  # noqa: E402
+
+DB = stock_db_path()
 
 # 各状态样本内的起爆信号表现（2018-2026，29,818 笔事件研究；来源
 # research/pa-state-label/reports/state_at_events_v1.csv，勿改口径）

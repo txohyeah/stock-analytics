@@ -20,10 +20,14 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent.parent
-DB = ROOT / 'data' / 'stock.db'
-CACHE = ROOT / 'data' / 'ths_member_cache.json'
-INDEX_CSV = ROOT / 'data' / 'ths_index_all.csv'
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.runtime_paths import ROOT, data_path, stock_db_path  # noqa: E402
+
+DB = stock_db_path()
+CACHE = data_path("ths_member_cache.json")
+INDEX_CSV = data_path("ths_index_all.csv")
 
 K_LIM, K_BIG, K_REST = 243.0, 43.0, 2.1
 TH_DEFEND, TH_NORMAL, TH_ATTACK = 8000, 13000, 17000

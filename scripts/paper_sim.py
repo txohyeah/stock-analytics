@@ -38,9 +38,11 @@ from tech_indicators.ignition import (  # noqa: E402
     off_low_band,
 )
 
-DB = ROOT / "data" / "stock.db"
-SIM_DB = ROOT / "data" / "paper_sim.db"
-SIGNALS_DIR = ROOT / "data" / "signals"
+from scripts.runtime_paths import data_path, stock_db_path  # noqa: E402
+
+DB = stock_db_path()
+SIM_DB = data_path("paper_sim.db")
+SIGNALS_DIR = data_path("signals")
 
 FEE = 0.001          # 买入佣金（与回测一致）
 STAMP = 0.0005       # 卖出印花税（与回测一致）

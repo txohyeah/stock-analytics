@@ -40,6 +40,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / 'scripts'))
 
 from tech_indicators.ignition import (  # noqa: E402
     ignition_stop_line,
@@ -59,7 +60,9 @@ from tech_indicators.ignition import (  # noqa: E402
 )
 from backtest_duanxian_volume import volume_confirm_signals  # noqa: E402
 
-DB = ROOT / "data" / "stock.db"
+from scripts.runtime_paths import stock_db_path  # noqa: E402
+
+DB = stock_db_path()
 BARS = 140          # 预热长度：60日位置窗口 + RSI/通道都要留够
 ADJ = "adj_factor"
 VOL_CONFIRM_WINDOW = 4   # 量能确认窗口：[t-3, t] 共 4 天，与回测 confirm 模式一致

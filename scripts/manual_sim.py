@@ -47,9 +47,10 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import paper_sim as ps  # noqa: E402  复用：后复权取数/C2重放/交易日天数/费用口径（卖出规则唯一实现仍在库内）
+from scripts.runtime_paths import data_path  # noqa: E402
 
 DB = ps.DB  # stock.db
-SIM_DB = Path(os.environ.get("MANUAL_SIM_DB") or (ROOT / "data" / "paper_sim.db"))
+SIM_DB = Path(os.environ.get("MANUAL_SIM_DB") or data_path("paper_sim.db"))
 INITIAL_CAPITAL = 1_000_000.0
 
 EXEC_ALIASES = {"close": "close", "t_close": "close", "收盘": "close",

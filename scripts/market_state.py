@@ -35,8 +35,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "data" / "stock.db"
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.runtime_paths import ROOT, stock_db_path  # noqa: E402
+
+DB = stock_db_path()
 
 START_YEAR = 2017
 BREADTH_TH = 0.50          # 20 日上涨家数占比的固定阈值
