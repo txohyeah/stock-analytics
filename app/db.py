@@ -52,12 +52,12 @@ def read_trade_dates(store: RowStore, start_date: str, end_date: str) -> list[st
     if store.driver == "mysql":
         table = "`trade_cal`"
     rows = store.query(
-        f"SELECT cal_date FROM {table} "
-        "WHERE cal_date BETWEEN %s AND %s AND is_open = 1 ORDER BY cal_date"
+        f"SELECT DISTINCT cal_date FROM {table} "
+        "WHERE cal_date BETWEEN %s AND %s AND is_open = 1 AND exchange = %s ORDER BY cal_date"
         if store.driver == "mysql"
-        else f"SELECT cal_date FROM {table} "
-        "WHERE cal_date BETWEEN ? AND ? AND is_open = 1 ORDER BY cal_date",
-        (start_date, end_date),
+        else f"SELECT DISTINCT cal_date FROM {table} "
+        "WHERE cal_date BETWEEN ? AND ? AND is_open = 1 AND exchange = ? ORDER BY cal_date",
+        (start_date, end_date, "SSE"),
     )
     return [str(r[0]) for r in rows]
 

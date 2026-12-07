@@ -310,6 +310,10 @@ def sync_by_stock_no_date(ctx: SyncContext, dataset: Dataset, start_date: str, e
     return fetched, affected
 
 
+def _normalize_trade_cal_frame(frame: pd.DataFrame) -> pd.DataFrame:
+    return frame.assign(exchange="SSE")
+
+
 def sync_trade_cal(ctx: SyncContext, dataset: Dataset, start_date: str, end_date: str, ts_code: str | None) -> tuple[int, int]:
     del ts_code
     try:
@@ -317,12 +321,16 @@ def sync_trade_cal(ctx: SyncContext, dataset: Dataset, start_date: str, end_date
     except Exception as exc:
         if not ctx.enable_fallback or ctx.fallback_provider is None or not should_fallback(exc):
             raise
-        fallback = ctx.fallback_provider.fetch_trade_cal(start_date, end_date, str(exc))
-        return len(fallback.frame), upsert_with_source_log(ctx, dataset, fallback.frame, fallback.source, fallback.reason)
-    if frame.empty and ctx.enable_fallback and ctx.fallback_provider is not None:
-        fallback = ctx.fallback_provider.fetch_trade_cal(start_date, end_date, "tushare_empty")
-        return len(fallback.frame), upsert_with_source_log(ctx, dataset, fallback.frame, fallback.source, fallback.reason)
-    return len(frame), upsert(ctx, dataset, frame)
+        reason = str(exc)
+    else:
+        if not frame.empty or not ctx.enable_fallback or ctx.fallback_provider is None:
+            frame = _normalize_trade_cal_frame(frame)
+            return len(frame), upsert(ctx, dataset, frame)
+        reason = "tushare_empty"
+
+    fallback = ctx.fallback_provider.fetch_trade_cal(start_date, end_date, reason)
+    frame = _normalize_trade_cal_frame(fallback.frame)
+    return len(frame), upsert_with_source_log(ctx, dataset, frame, fallback.source, fallback.reason)
 
 
 def sync_index_basic(ctx: SyncContext, dataset: Dataset, start_date: str, end_date: str, ts_code: str | None) -> tuple[int, int]:
