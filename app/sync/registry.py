@@ -130,6 +130,14 @@ DATASETS: dict[str, Dataset] = {
                       "pmi010800,pmi011400,pmi020100,pmi020200,pmi030000",
         },
     ),
+    "cn_trade_summary": Dataset("cn_trade_summary", "", "cn_trade_summary", ("month",), "em_trade_summary"),
+    "cn_trade_detail": Dataset(
+        "cn_trade_detail", "", "cn_trade_detail", ("month", "stat_type", "dimension", "item", "flow"),
+        "em_trade_release",
+    ),
+    "cn_trade_release_raw": Dataset(
+        "cn_trade_release_raw", "", "cn_trade_release_raw", ("month", "url"), "em_trade_release",
+    ),
     # 宏观发布日历 = "预期差"来源：value(实际)/fore_value(市场预期)/pre_value(上月实际)
     # eco_cal 单次最多 100 行（宽区间会被静默截断）→ macro_calendar 策略按自然月分块 + 数值解析
     "macro_calendar": Dataset(
@@ -191,7 +199,11 @@ DAILY_ORDER = (
 FINANCE_ORDER = ("fina_indicator", "income", "balancesheet", "cashflow")
 
 # 宏观：月度序列（对应研报里常见的"社融/信贷/M2/CPI/PPI"核对）
-MACRO_MONTHLY_ORDER = ("sf_month", "cn_m", "cn_cpi", "cn_ppi", "cn_gdp", "cn_pmi", "cn_realestate", "cn_house_price")
+MACRO_MONTHLY_ORDER = (
+    "sf_month", "cn_m", "cn_cpi", "cn_ppi", "cn_gdp", "cn_pmi",
+    # 发布稿原文由 cn_trade_detail 一并写入，不再单独排进月度序列，避免同一篇重抓两次
+    "cn_trade_summary", "cn_trade_detail", "cn_realestate", "cn_house_price",
+)
 # 宏观：日频（发布日历 + 资金面/杠杆资金 + 外部条件变量），不依赖交易日历（宏观数据周末也会公布）
 MACRO_DAILY_ORDER = ("macro_calendar", "shibor", "margin", "moneyflow_hsgt", "oil_global", "us_tycr", "fx_daily")
 MACRO_ORDER = MACRO_MONTHLY_ORDER + MACRO_DAILY_ORDER

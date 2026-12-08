@@ -14,6 +14,7 @@ from app.config import Settings
 from app.db import read_stock_codes, read_trade_dates, upsert_dataframe
 from app.providers import FallbackProvider
 from app.storage import RowStore
+from app.sync.customs import sync_cn_trade_detail, sync_cn_trade_summary
 from app.sync.macro import sync_macro_calendar
 from app.sync.nbs import sync_nbs_house_price, sync_nbs_realestate
 from app.sync.oil import sync_sina_oil
@@ -508,6 +509,8 @@ STRATEGIES: dict[str, SyncFunction] = {
     "fund_holdings": sync_fund_holdings,
     # 宏观发布日历：按自然月分块 + 数值/预期差解析（实现见 app/sync/macro.py）
     "macro_calendar": sync_macro_calendar,
+    "em_trade_summary": sync_cn_trade_summary,
+    "em_trade_release": sync_cn_trade_detail,
     # 外盘原油日线（新浪公开接口，非 tushare；实现见 app/sync/oil.py）
     "sina_oil": sync_sina_oil,
     "nbs_realestate": sync_nbs_realestate,
