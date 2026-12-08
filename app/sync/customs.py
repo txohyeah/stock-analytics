@@ -1,4 +1,10 @@
-"""东财货物贸易总量及海关月度发布稿。"""
+"""东财货物贸易总量及海关月度发布稿。
+
+⚠️ 单位（2026-12-08 更正）：东财 RPT_ECONOMY_CUSTOMS 的 EXIT_BASE / IMPORT_BASE /
+   EXIT_ACCUMULATE / IMPORT_ACCUMULATE 原值是**千美元**，不是万美元。字段统一以 `_usd_k`
+   命名；历史曾误标 `_usd_wan`，2026-12-08 已在库内 RENAME COLUMN 更正。
+   1 亿美元 = 1e5 千美元。
+"""
 from __future__ import annotations
 
 from datetime import datetime
@@ -20,12 +26,12 @@ logger = logging.getLogger(__name__)
 SUMMARY_URL = "https://datacenter-web.eastmoney.com/api/data/v1/get"
 SEARCH_URL = "https://search-api-web.eastmoney.com/search/jsonp"
 SUMMARY_FIELDS = {
-    "EXIT_BASE": "export_usd_wan",
-    "IMPORT_BASE": "import_usd_wan",
+    "EXIT_BASE": "export_usd_k",
+    "IMPORT_BASE": "import_usd_k",
     "EXIT_BASE_SAME": "export_yoy",
     "IMPORT_BASE_SAME": "import_yoy",
-    "EXIT_ACCUMULATE": "export_ytd_usd_wan",
-    "IMPORT_ACCUMULATE": "import_ytd_usd_wan",
+    "EXIT_ACCUMULATE": "export_ytd_usd_k",
+    "IMPORT_ACCUMULATE": "import_ytd_usd_k",
     "EXIT_ACCUMULATE_SAME": "export_ytd_yoy",
     "IMPORT_ACCUMULATE_SAME": "import_ytd_yoy",
 }
@@ -80,7 +86,7 @@ def fetch_trade_summary(pages: int = 1) -> pd.DataFrame:
         frame = frame[list(SUMMARY_FIELDS)].rename(columns=SUMMARY_FIELDS)
         frame = frame.replace("-", None).apply(pd.to_numeric).astype(float)
         frame.insert(0, "month", month)
-        frame.insert(3, "trade_balance_usd_wan", frame["export_usd_wan"] - frame["import_usd_wan"])
+        frame.insert(3, "trade_balance_usd_k", frame["export_usd_k"] - frame["import_usd_k"])
     except (requests.RequestException, AttributeError, KeyError, TypeError, ValueError) as exc:
         logger.warning("东财进出口总量接口异常，检查响应字段和分页：%s", exc)
         raise RuntimeError("东财进出口总量接口请求失败或响应格式异常") from exc

@@ -68,8 +68,8 @@ SPECS = {
         "cn_gdp": ("quarter gdp_yoy", "1", "quarter"),
         "cn_pmi": ("month pmi010000 pmi010400 pmi010500 pmi010600 pmi010700 pmi010800 "
                    "pmi011400 pmi020100 pmi020200 pmi030000", "1", "month"),
-        "cn_trade_summary": ("month export_usd_wan import_usd_wan trade_balance_usd_wan export_yoy import_yoy "
-                             "export_ytd_usd_wan import_ytd_usd_wan export_ytd_yoy import_ytd_yoy source fetched_at",
+        "cn_trade_summary": ("month export_usd_k import_usd_k trade_balance_usd_k export_yoy import_yoy "
+                             "export_ytd_usd_k import_ytd_usd_k export_ytd_yoy import_ytd_yoy source fetched_at",
                              "1", "month"),
         "cn_trade_detail": ("month stat_type dimension item flow value_cny_yi value_yoy qty qty_unit "
                             "qty_yoy note source_url fetched_at", "1", "month stat_type dimension item flow"),
