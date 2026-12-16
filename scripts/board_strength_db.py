@@ -38,22 +38,27 @@ STOCK_DB = stock_db_path()
 
 UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 '
       '(KHTML, like Gecko) Version/17.0 Safari/605.1.15')
-ROTAT = 'https://duanxianxia.com/api/getPlateRotatData'
-LIVE = 'https://duanxianxia.cn/api/getLiveByStrong'
+SITE = 'https://duanxianxia.com'
+# 短线侠 API 域名池：按优先级逐个尝试。
+# 2026-12-15 .cn 全站 403（nginx 拒）→ 换 .com 可用；2026-12-16 主域 /api 也 403
+# → 首页 preconnect 暴露的 api 子域可用。接口随时可能换域，别写死单域名。
+API_HOSTS = ('https://api.duanxianxia.com', SITE, 'https://duanxianxia.cn')
+ROTAT_PATH = '/api/getPlateRotatData'
+LIVE_PATH = '/api/getLiveByStrong'
 
 
 def _h_rotat():
     return {'User-Agent': UA,
             'Accept': 'application/json, text/javascript, */*; q=0.01',
-            'Origin': 'https://duanxianxia.com',
-            'Referer': 'https://duanxianxia.com/web/platerotat/',
+            'Origin': SITE,
+            'Referer': f'{SITE}/web/platerotat/',
             'X-Requested-With': 'XMLHttpRequest'}
 
 
 def _h_live():
     return {'User-Agent': UA, 'Accept': 'application/json',
-            'Origin': 'https://duanxianxia.cn',
-            'Referer': 'https://duanxianxia.cn/web/qxlive',
+            'Origin': SITE,
+            'Referer': f'{SITE}/web/qxlive',
             'X-Requested-With': 'XMLHttpRequest'}
 
 
@@ -96,9 +101,20 @@ def _post(url, data, headers, timeout=25, tries=4):
     raise RuntimeError(f'{url} 请求失败: {last}')
 
 
+def _post_any(path, data, headers, timeout=25):
+    """按 API_HOSTS 顺序尝试同一路径，首个成功即返回。"""
+    errs = []
+    for host in API_HOSTS:
+        try:
+            return _post(f'{host}{path}', data, headers, timeout)
+        except Exception as e:          # noqa: BLE001
+            errs.append(f'{host}: {e}')
+    raise RuntimeError(f'{path} 全部域名请求失败 | ' + ' | '.join(errs))
+
+
 def fetch_rotat(days=400, timeout=60):
     """历史每日 Top10 → [(date, name, value, rank, col_idx)]"""
-    r = _post(ROTAT, {'from': 'kaipan', 'days': days, 'dates': ''}, _h_rotat(), timeout)
+    r = _post_any(ROTAT_PATH, {'from': 'kaipan', 'days': days, 'dates': ''}, _h_rotat(), timeout)
     html = r.json().get('html', '')
     rows = re.findall(r'<tr>(.*?)</tr>', html, re.S)
     if not rows:
@@ -120,7 +136,7 @@ def fetch_rotat(days=400, timeout=60):
 
 def fetch_live(timeout=25):
     """当日全量 240 板块 → [(code, name, value, zt)]"""
-    r = _post(LIVE, {'platetype': 'strong', 'platelist': ''}, _h_live(), timeout)
+    r = _post_any(LIVE_PATH, {'platetype': 'strong', 'platelist': ''}, _h_live(), timeout)
     plates = r.json().get('plates', {})
     if not plates:
         raise RuntimeError('live 接口返回空')
