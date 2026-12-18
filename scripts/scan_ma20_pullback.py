@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""MA20 回踩全市场扫描 —— 输出指定交易日收盘确认的 ma20_pullback 信号。
+"""MA20 回踩关注池扫描 —— 输出指定交易日收盘确认的 ma20_pullback 信号。
 
 判据一律来自 tech_indicators.ma20_pullback（与回测、paper-sim 同一套代码），
 本脚本不重复实现信号或离场规则。
 
-股票池与 scan_ignition 一致：非 ST、上市满一年、未退市、剔除北交所。
+股票池 = stocks 站点关注池（scripts/sync_watchlist.py 产出的
+data/watchlist_site.csv），剔除 category 为 dividend / sunset 的票；
+再套基础可交易条件：非 ST、上市满一年、未退市、剔除北交所。
 买入口径：信号日收盘建仓（paper-sim）；离场由 tech_indicators 的
 ma20_pullback_exit_reason_series 在后续交易日收盘判定。
 
@@ -32,10 +34,12 @@ from tech_indicators.ma20_pullback import (  # noqa: E402
     ma20_pullback_signal_series,
 )
 
-from scripts.runtime_paths import stock_db_path  # noqa: E402
+from scripts.runtime_paths import data_path, stock_db_path  # noqa: E402
 
 DB = stock_db_path()
 BARS = 70  # 61 根即可确认 MA20/MA60 与双线斜率，留 9 根余量
+DEFAULT_POOL = data_path("watchlist_site.csv")  # sync_watchlist.py 的产物
+EXCLUDED_CATEGORIES = {"dividend", "sunset"}
 
 CSV_COLUMNS = [
     "代码", "名称", "行业", "信号日", "收盘价", "当日涨幅%",
@@ -47,8 +51,32 @@ def latest_date(con: sqlite3.Connection) -> str:
     return con.execute("SELECT MAX(trade_date) FROM daily").fetchone()[0]
 
 
-def universe(con: sqlite3.Connection, min_list_date: str) -> pd.DataFrame:
-    """非 ST、已上市满一年、未退市、非北交所。与 scan_ignition.universe 同口径。"""
+def load_pool(path: Path | None = None) -> tuple[list[str], int]:
+    """读取 stocks 站点关注池，剔除 dividend / sunset 分类。
+
+    返回 (保留的 ts_code 列表, 被剔除的分类数量)。与 19:45 信号任务的
+    tracked=1 AND category NOT IN ('dividend','sunset') 同口径。
+    """
+    pool_path = path or DEFAULT_POOL
+    if not pool_path.exists():
+        sys.exit(f"关注池不存在：{pool_path}（先跑 scripts/sync_watchlist.py 从 stocks 站点同步，"
+                 f"或用 --codes 指定个股）")
+    frame = pd.read_csv(pool_path, dtype=str).fillna("")
+    if "category" in frame.columns:
+        keep = frame[~frame["category"].isin(EXCLUDED_CATEGORIES)]
+        skipped = len(frame) - len(keep)
+    else:
+        keep = frame
+        skipped = 0
+    codes = [c.strip() for c in keep.get("code", pd.Series(dtype=str)).tolist() if c.strip()]
+    if not codes:
+        sys.exit(f"关注池为空：{pool_path}（剔除分红/夕阳分类后无标的）")
+    return codes, skipped
+
+
+def universe(con: sqlite3.Connection, min_list_date: str,
+             pool_codes: list[str] | None = None) -> pd.DataFrame:
+    """非 ST、已上市满一年、未退市、非北交所；pool_codes 非空时再限定在站点池内。"""
     frame = pd.read_sql_query(
         "SELECT ts_code, name, industry, list_date, delist_date FROM stock_basic "
         "WHERE name NOT LIKE '%ST%' AND list_date <= ?",
@@ -56,6 +84,8 @@ def universe(con: sqlite3.Connection, min_list_date: str) -> pd.DataFrame:
     )
     frame = frame[frame.delist_date.isna() | (frame.delist_date == "")]
     frame = frame[~frame.ts_code.str.endswith(".BJ")]
+    if pool_codes is not None:
+        frame = frame[frame.ts_code.isin(set(pool_codes))]
     return frame
 
 
@@ -104,10 +134,10 @@ def scan_one(df: pd.DataFrame, name: str, industry: str) -> dict | None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="MA20 回踩 · 全市场扫描")
+    ap = argparse.ArgumentParser(description="MA20 回踩 · stocks 站点关注池扫描")
     ap.add_argument("--date", help="扫描日，默认库里最新交易日")
     ap.add_argument("--csv", help="把结果导出成 CSV")
-    ap.add_argument("--codes", help="只扫指定票：逗号分隔代码，或 @文件（每行一个 ts_code）")
+    ap.add_argument("--codes", help="只扫指定票（需在关注池内）：逗号分隔代码，或 @文件（每行一个 ts_code）")
     ap.add_argument("--limit", type=int, default=60, help="控制台最多列多少行")
     args = ap.parse_args()
 
@@ -115,7 +145,8 @@ def main() -> int:
     day = args.date or latest_date(con)
     if not day:
         sys.exit("行情库为空")
-    uni = universe(con, str(int(day[:4]) - 1) + "0101")
+    pool_codes, skipped_cat = load_pool()
+    uni = universe(con, str(int(day[:4]) - 1) + "0101", pool_codes)
     if args.codes:
         wanted = (open(args.codes[1:]).read().split() if args.codes.startswith("@")
                   else [c.strip() for c in args.codes.split(",") if c.strip()])
@@ -155,7 +186,8 @@ def main() -> int:
     if args.csv:
         out.to_csv(args.csv, index=False, encoding="utf-8-sig")
 
-    print(f"扫描日 {day}｜全市场非ST已上市满一年（剔北交所）：{scanned} 只有效行情，"
+    print(f"扫描日 {day}｜stocks 站点关注池 {len(pool_codes)} 只（另剔除分红/夕阳 {skipped_cat} 只，"
+          f"池内满足非ST/上市满一年/非北交所条件 {len(uni)} 只）：{scanned} 只有效行情，"
           f"命中 MA20 回踩 {len(rows)} 笔")
     if rows:
         print(out.head(args.limit).to_string(index=False))
